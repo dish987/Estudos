@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitetura de Processadores — ADS 1º Período</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arpPro.css">
+<link rel="stylesheet" href="botoes.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">ADS · Manutenção de Computadores · 1º Período</div>
+    <h1>🧠 Arquitetura de Processadores</h1>
+    <p>Domine os 5 tipos de arquitetura, saiba o que cai em prova e fixe com quiz. Do zero ao gabarito.</p>
+  </div>
+
+  <div class="containerBotoes">
+  <a href="index.html" class="btn btn-gradient">Sistema Operacional</a>
+  <a href="logica_digital_ads.html" class="btn btn-gradient">Logica Digital</a>
+  <a href="arquitetura_computadores_ADS.html" class="btn btn-gradient">Arq Computadores</a>
+  <a href="arquitetura_processadores.html" class="btn btn-gradient">Arq Processadores</a>
+</div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('teoria', this)">📖 Teoria</button>
+    <button class="tab-btn" onclick="switchTab('exemplos', this)">💡 Exemplos</button>
+    <button class="tab-btn" onclick="switchTab('resumo', this)">📋 Resumo</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 Quiz</button>
+  </div>
+
+  <!-- ===== TAB TEORIA ===== -->
+  <div id="tab-teoria" class="tab-panel active">
+
+    <!-- Intro -->
+    <div class="card">
+      <h2>🤔 O que é "Arquitetura de Processador"?</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🍳 Analogia — A cozinha do processador</div>
+        Imagine que o processador é um cozinheiro. A <strong>arquitetura</strong> define como ele busca os ingredientes (dados) e onde faz as contas (operações). Alguns cozinheiros vão buscar tudo no armário (memória), outros deixam os ingredientes já na bancada (registradores). Cada jeito tem vantagens e desvantagens de velocidade e custo.
+      </div>
+      <p>O critério principal de distinção entre arquiteturas é: <strong>onde os operandos ficam armazenados e como são acessados</strong> durante a execução das instruções.</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — Operando</div>
+        Operando = o dado que vai entrar numa operação. Na soma <code>C := A + B</code>, os operandos são A e B. A arquitetura define onde eles ficam (pilha, acumulador, registrador ou memória).
+      </div>
+      <h3>Os 5 tipos de arquitetura</h3>
+      <div class="arch-grid">
+        <div class="arch-card ac-pilha">
+          <div class="ac-icon">📚</div>
+          <div class="ac-name">Pilha</div>
+          <p>Operandos implícitos no topo da pilha. Instruções mínimas.</p>
+        </div>
+        <div class="arch-card ac-acum">
+          <div class="ac-icon">🗂️</div>
+          <div class="ac-name">Acumulador</div>
+          <p>Um registrador especial (acumulador) opera implicitamente.</p>
+        </div>
+        <div class="arch-card ac-mm">
+          <div class="ac-icon">💾</div>
+          <div class="ac-name">Memória-Memória</div>
+          <p>Tudo referenciado diretamente na memória. Menos instruções, mais lento.</p>
+        </div>
+        <div class="arch-card ac-rm">
+          <div class="ac-icon">🔀</div>
+          <div class="ac-name">Reg-Memória</div>
+          <p>Um operando no registrador, outro na memória. Híbrido.</p>
+        </div>
+        <div class="arch-card ac-rr">
+          <div class="ac-icon">⚡</div>
+          <div class="ac-name">Reg-Registrador</div>
+          <p>Tudo em registradores. Mais instruções, execução ultrarrápida.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pilha -->
+    <div class="card">
+      <h2><span>📚</span> Arquitetura de Pilha</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🥞 Analogia — Pilha de pratos</div>
+        Pensa em uma pilha de pratos. Você só consegue pegar o de cima (<strong>POP</strong>) ou colocar um novo em cima (<strong>PUSH</strong>). O cozinheiro sempre trabalha com o prato do topo. Simples, mas inflexível.
+      </div>
+      <p>Nessa arquitetura, <strong>todos os operandos estão implicitamente no topo da pilha</strong> — a instrução não precisa dizer de onde pegar o dado, porque sempre é do topo. Isso economiza bits por instrução.</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — PUSH e POP</div>
+        <strong>PUSH</strong> = coloca dado no topo da pilha &nbsp;|&nbsp; <strong>POP</strong> = retira dado do topo da pilha. O <em>apontador de pilha</em> indica onde está o topo na memória.
+      </div>
+      <h3>Para calcular <code>C := A + B</code>:</h3>
+      <div class="code-compare">
+        <div class="code-block cb-pilha">
+          <div class="cb-title">📚 Pilha</div>
+          <div class="code-line">PUSH A</div>
+          <div class="code-line">PUSH B</div>
+          <div class="code-line">ADD</div>
+          <div class="code-line">POP C</div>
+          <div class="code-comment">// 4 instruções</div>
+        </div>
+      </div>
+      <p><strong>Uso moderno:</strong> Máquinas virtuais que transmitem código pela internet — Java Virtual Machine (JVM) e WebAssembly usam pilha justamente porque o código fica compacto para trafegar pela rede.</p>
+      <div class="box box-trap">
+        <div class="box-title">⚠️ Pegadinha de prova</div>
+        A arquitetura de pilha economiza <strong>tamanho das instruções</strong> (menos bits), não necessariamente tempo de execução. Prova pode misturar os dois conceitos.
+      </div>
+    </div>
+
+    <!-- Acumulador -->
+    <div class="card">
+      <h2><span>🗂️</span> Arquitetura de Acumulador</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🧮 Analogia — O bloco de rascunho</div>
+        O acumulador é como um bloco de rascunho colado na mesa do cozinheiro. Ele sempre anota o resultado intermediário ali. Quando precisa somar algo novo, usa o que já está no rascunho. Economiza viagens ao armário (memória).
+      </div>
+      <p>O <strong>acumulador</strong> é um registrador especial posicionado junto à UAL (Unidade Aritmética e Lógica). Ele é sempre um dos operandos implícitos. O resultado também volta para ele.</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — Acumulador</div>
+        Registrador especial junto à UAL. Opera implicitamente (você não precisa dizer o nome dele na instrução). É mais rápido que buscar na memória principal.
+      </div>
+      <h3>Para calcular <code>C := A + B</code>:</h3>
+      <div class="code-compare">
+        <div class="code-block cb-acum">
+          <div class="cb-title">🗂️ Acumulador</div>
+          <div class="code-line">LOAD A</div>
+          <div class="code-line">ADD B</div>
+          <div class="code-line">STORE C</div>
+          <div class="code-comment">// 3 instruções</div>
+        </div>
+      </div>
+      <p><strong>Exemplos reais:</strong> Processadores PIC (usados em Arduino/microcontroladores), Intel 8051, processadores embarcados simples.</p>
+      <div class="box box-tip">
+        <div class="box-title">💡 Dica estratégica</div>
+        Acumulador = processadores simples e embarcados (Arduino, PIC). É uma solução de <em>compromisso entre custo e desempenho</em>. Prova adora esse par de conceitos.
+      </div>
+    </div>
+
+    <!-- Memória-Memória -->
+    <div class="card">
+      <h2><span>💾</span> Arquitetura Memória-Memória</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🏋️ Analogia — O cozinheiro vai buscar tudo no depósito</div>
+        Imagine um cozinheiro que, para cada operação, vai ao depósito (memória) buscar os dois ingredientes e devolve o resultado lá também. Uma instrução só, mas cada viagem ao depósito demora muito.
+      </div>
+      <p>Nessa arquitetura, as instruções aritméticas referenciam <strong>os três operandos diretamente na memória</strong>: dois de entrada (A e B) e um de saída (C). Uma única instrução faz tudo.</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — Menor número de instruções</div>
+        Memória-Memória tem o <strong>MENOR número de instruções</strong> na tradução de linguagem de alto nível. Porém, cada instrução é mais pesada e lenta. Não suporta pipeline.
+      </div>
+      <h3>Para calcular <code>C := A + B</code>:</h3>
+      <div class="code-compare">
+        <div class="code-block cb-mm">
+          <div class="cb-title">💾 Memória-Memória</div>
+          <div class="code-line">ADD C, B, A</div>
+          <div class="code-comment">// 1 instrução!</div>
+          <div class="code-comment">// mas é pesada</div>
+        </div>
+      </div>
+      <p><strong>Tipo CISC.</strong> Exemplo histórico: VAX-11/780 (DEC, décadas de 70 e 80). Não suporta otimizações modernas como pipeline.</p>
+      <div class="box box-trap">
+        <div class="box-title">⚠️ Pegadinha clássica de prova</div>
+        "Menos instruções = mais rápido" — FALSO para Memória-Memória! Menos instruções, mas execução mais lenta e complexa. A prova vai tentar te fazer marcar que é a mais eficiente.
+      </div>
+    </div>
+
+    <!-- Registrador-Memória -->
+    <div class="card">
+      <h2><span>🔀</span> Arquitetura Registrador-Memória</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🧑‍🍳 Analogia — Um ingrediente na bancada, outro no armário</div>
+        O cozinheiro deixa um ingrediente na bancada (registrador) e busca o outro no armário (memória). O resultado fica na bancada automaticamente. É um meio-termo.
+      </div>
+      <p>Duas instruções com dois operandos: <strong>um em registrador, um em memória</strong>. O resultado sobrescreve o registrador. Arquitetura híbrida.</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — Híbrido CISC</div>
+        Registrador-Memória é típica dos processadores <strong>CISC</strong>. O x86 (seu PC/notebook Intel/AMD) usa essa arquitetura — mas internamente traduz para RISC antes de executar.
+      </div>
+      <h3>Para calcular <code>C := A + B</code>:</h3>
+      <div class="code-compare">
+        <div class="code-block cb-rm">
+          <div class="cb-title">🔀 Reg-Memória</div>
+          <div class="code-line">LOAD R1, A</div>
+          <div class="code-line">ADD R1, B</div>
+          <div class="code-line">STORE C, R1</div>
+          <div class="code-comment">// 3 instruções</div>
+        </div>
+      </div>
+      <p><strong>Exemplos reais:</strong> IBM 360, Intel x86 (o processador do seu computador). O x86 moderno internamente converte instruções CISC para um núcleo RISC.</p>
+      <div class="box box-trap">
+        <div class="box-title">⚠️ Pegadinha — x86 é CISC ou RISC?</div>
+        O x86 é <strong>CISC externamente</strong> (instrução para o programador) mas <strong>RISC internamente</strong> (núcleo real de execução). Prova adora isso!
+      </div>
+    </div>
+
+    <!-- Registrador-Registrador -->
+    <div class="card">
+      <h2><span>⚡</span> Arquitetura Registrador-Registrador (Load-Store)</h2>
+      <div class="box box-analogy">
+        <div class="box-title">🏎️ Analogia — Tudo na bancada, memória só para guardar</div>
+        Antes de cozinhar, o cozinheiro <em>busca todos os ingredientes</em> e coloca na bancada (LOAD). Faz tudo na bancada (registradores). Depois guarda o resultado (STORE). Mais passos, mas cada passo é ultrarrápido.
+      </div>
+      <p>Aqui, <strong>todas as operações aritméticas ocorrem somente entre registradores</strong>. A memória é acessada apenas por LOAD (memória → registrador) e STORE (registrador → memória).</p>
+      <div class="box box-concept">
+        <div class="box-title">📌 Conceito-chave — RISC e Load-Store</div>
+        Registrador-Registrador é a arquitetura <strong>RISC</strong>. Mais instruções no código compilado, porém cada uma é simples e rápida. Permite pipeline, menor consumo energético. É o padrão atual: ARM (celulares), RISC-V, Apple Silicon.
+      </div>
+      <h3>Para calcular <code>C := A + B</code>:</h3>
+      <div class="code-compare">
+        <div class="code-block cb-rr">
+          <div class="cb-title">⚡ Reg-Registrador</div>
+          <div class="code-line">LOAD R1, A</div>
+          <div class="code-line">LOAD R2, B</div>
+          <div class="code-line">ADD R3, R1, R2</div>
+          <div class="code-line">STORE C, R3</div>
+          <div class="code-comment">// 4 instruções</div>
+          <div class="code-comment">// mas execução simples</div>
+        </div>
+      </div>
+      <p><strong>Exemplos reais:</strong> ARM (todo celular do planeta), Apple M1/M2/M3, RISC-V, MIPS. Domina o mercado atual de processadores.</p>
+      <div class="box box-tip">
+        <div class="box-title">💡 Dica estratégica</div>
+        Reg-Registrador = RISC = mais instruções, mas mais rápido, menor consumo, suporta pipeline. É o mais usado HOJE. Se a prova perguntar qual é o modelo dominante nos processadores modernos, é este.
+      </div>
+    </div>
+
+    <!-- CISC vs RISC -->
+    <div class="card">
+      <h2>⚔️ CISC vs RISC — O Duelo que cai em tudo</h2>
+      <div class="arch-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>CISC</th>
+              <th>RISC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Arquitetura associada</td><td>Mem-Mem / Reg-Mem</td><td>Reg-Registrador</td></tr>
+            <tr><td>Qtd. instruções no código</td><td>Menor</td><td>Maior</td></tr>
+            <tr><td>Complexidade da instrução</td><td>Alta</td><td>Baixa</td></tr>
+            <tr><td>Suporta pipeline?</td><td>Difícil</td><td>Sim, facilmente</td></tr>
+            <tr><td>Consumo de energia</td><td>Maior</td><td>Menor</td></tr>
+            <tr><td>Exemplos</td><td>x86 (Intel/AMD), VAX</td><td>ARM, RISC-V, MIPS, Apple M1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box box-trap">
+        <div class="box-title">⚠️ Erro comum</div>
+        Achar que CISC é mais lento em tudo. Na prática, o x86 moderno traduz internamente para RISC e é extremamente rápido. A questão é de <em>filosofia de projeto</em>, não de velocidade absoluta em 2025.
+      </div>
+    </div>
+
+  </div><!-- /teoria -->
+
+  <!-- ===== TAB EXEMPLOS ===== -->
+  <div id="tab-exemplos" class="tab-panel">
+
+    <div class="card">
+      <h2>🌍 Exemplos do Mundo Real</h2>
+      <p>Vejamos cada arquitetura com contexto de onde você a encontra no dia a dia.</p>
+    </div>
+
+    <div class="card">
+      <h2>📱 ARM — Registrador-Registrador (RISC) no seu bolso</h2>
+      <p>O processador do seu celular é ARM: Snapdragon, Apple A-series, Dimensity. Todos usam Registrador-Registrador.</p>
+      <div class="example-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Por que ARM domina celulares?</strong>Poucos watts = bateria dura mais. Arquitetura RISC permite design simples → mais transistores para núcleos extras → melhor desempenho/watt.</div>
+      </div>
+      <div class="example-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Apple M1/M2 no MacBook</strong> também é ARM (RISC). Apple migrou do Intel x86 (CISC) justamente pela eficiência energética e desempenho por watt.</div>
+      </div>
+      <div class="box box-analogy">
+        <div class="box-title">🔋 Analogia</div>
+        RISC é como um carro com motor pequeno e eficiente. CISC é um motor potente mas sedento. Para percursos longos (uso mobile), o eficiente vence.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💻 Intel x86 — Registrador-Memória (CISC) no seu PC</h2>
+      <p>Quando você usa um PC com Windows ou Linux, provavelmente tem um Intel Core ou AMD Ryzen — ambos x86.</p>
+      <div class="example-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>O paradoxo do x86</strong>: externamente é CISC (programador escreve instruções complexas), mas internamente o processador tem um núcleo RISC. As instruções x86 são "traduzidas" (micro-ops) antes de executar.</div>
+      </div>
+      <div class="example-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Por que manter CISC?</strong> Compatibilidade. Há décadas de software escrito para x86. Quebrar a compatibilidade custaria trilhões. Por isso x86 sobrevive sendo CISC por fora e RISC por dentro.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>☕ Java Virtual Machine — Pilha no app bancário</h2>
+      <p>Quando você usa um app bancário em Android (muitos são Java/Kotlin), o bytecode Java roda em uma JVM — que usa arquitetura de Pilha.</p>
+      <div class="example-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Por que pilha?</strong> O bytecode Java precisa ser transmitido pela internet e executado em qualquer dispositivo. Pilha = instruções compactas = arquivo .jar menor para baixar.</div>
+      </div>
+      <div class="example-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>WebAssembly</strong> — a tecnologia que deixa jogos e apps complexos rodarem no navegador — também usa pilha pelo mesmo motivo: código compacto para transmissão web.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🤖 Arduino/PIC — Acumulador no hardware maker</h2>
+      <p>Quando você controla um LED com Arduino ou monta um sensor de temperatura com PIC, está usando acumulador.</p>
+      <div class="example-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Por que acumulador?</strong> Processadores embarcados precisam ser baratos, simples e de baixo consumo. O acumulador resolve 80% das operações com um único registrador especial, sem precisar de muitos recursos.</div>
+      </div>
+      <div class="example-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>PIC da Microchip</strong> é um dos microcontroladores mais usados do mundo — termostatos, controles remotos, brinquedos eletrônicos. Tudo acumulador.</div>
+      </div>
+    </div>
+
+    <!-- Comparação visual C:=A+B -->
+    <div class="card">
+      <h2>🔬 Comparação: <code>C := A + B</code> nas 5 arquiteturas</h2>
+      <p style="margin-bottom:14px;">Esta é a operação que o professor usa para comparar tudo. Decore esta tabela — é garantia de ponto.</p>
+      <div class="code-compare">
+        <div class="code-block cb-pilha">
+          <div class="cb-title">📚 Pilha (4)</div>
+          <div class="code-line">PUSH A</div>
+          <div class="code-line">PUSH B</div>
+          <div class="code-line">ADD</div>
+          <div class="code-line">POP C</div>
+        </div>
+        <div class="code-block cb-acum">
+          <div class="cb-title">🗂️ Acumulador (3)</div>
+          <div class="code-line">LOAD A</div>
+          <div class="code-line">ADD B</div>
+          <div class="code-line">STORE C</div>
+        </div>
+        <div class="code-block cb-mm">
+          <div class="cb-title">💾 Mem-Mem (1)</div>
+          <div class="code-line">ADD C, B, A</div>
+          <br>
+          <div class="code-comment">Menos instruções</div>
+          <div class="code-comment">Mas mais lento!</div>
+        </div>
+        <div class="code-block cb-rm">
+          <div class="cb-title">🔀 Reg-Mem (3)</div>
+          <div class="code-line">LOAD R1, A</div>
+          <div class="code-line">ADD R1, B</div>
+          <div class="code-line">STORE C, R1</div>
+        </div>
+        <div class="code-block cb-rr">
+          <div class="cb-title">⚡ Reg-Reg (4)</div>
+          <div class="code-line">LOAD R1, A</div>
+          <div class="code-line">LOAD R2, B</div>
+          <div class="code-line">ADD R3,R1,R2</div>
+          <div class="code-line">STORE C, R3</div>
+        </div>
+      </div>
+      <div class="box box-trap" style="margin-top:16px;">
+        <div class="box-title">⚠️ Pegadinha — a tabela do professor</div>
+        Note que Reg-Registrador tem <strong>mais instruções</strong> que Memória-Memória, mas é <strong>mais rápida</strong>. Prova costuma questionar isso invertido. Não confunda quantidade de instruções com velocidade de execução.
+      </div>
+    </div>
+
+  </div><!-- /exemplos -->
+
+  <!-- ===== TAB RESUMO ===== -->
+  <div id="tab-resumo" class="tab-panel">
+
+    <div class="card">
+      <h2>📋 Tabela Mestre — O que saber de cada arquitetura</h2>
+      <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 14px;">
+        <div class="summary-row header-row">
+          <div>Arquitetura</div>
+          <div>Características</div>
+          <div>Exemplos Reais</div>
+          <div>Tipo</div>
+        </div>
+        <div class="summary-row">
+          <div class="arch-name-cell">📚 Pilha</div>
+          <div>Operandos implícitos no topo. PUSH/POP. Instruções compactas (menos bits).</div>
+          <div>JVM (Java), WebAssembly</div>
+          <div><span class="tag tag-vm">VM</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="arch-name-cell">🗂️ Acumulador</div>
+          <div>Acumulador = registrador especial junto à UAL. Operando implícito. Simples e barato.</div>
+          <div>PIC, Intel 8051, Arduino</div>
+          <div><span class="tag tag-emb">Embarcado</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="arch-name-cell">💾 Mem-Mem</div>
+          <div>Todos os 3 operandos na memória. Menos instruções, mas mais lento. Sem pipeline.</div>
+          <div>VAX-11/780 (DEC)</div>
+          <div><span class="tag tag-cisc">CISC</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="arch-name-cell">🔀 Reg-Memória</div>
+          <div>1 operando em reg, 1 em memória. Resultado no mesmo registrador.</div>
+          <div>IBM 360, Intel x86</div>
+          <div><span class="tag tag-cisc">CISC</span></div>
+        </div>
+        <div class="summary-row">
+          <div class="arch-name-cell">⚡ Reg-Reg</div>
+          <div>Tudo em registradores. Só LOAD/STORE acessa memória. Mais instruções, ultra rápido.</div>
+          <div>ARM, RISC-V, MIPS, Apple M</div>
+          <div><span class="tag tag-risc">RISC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Ranking de Nº de Instruções para <code>C := A + B</code></h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family:'Outfit';font-weight:700;width:28px;color:var(--blue);">1ª</span>
+          <div style="flex:1;background:#dbeafe;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-family:'Outfit';font-weight:600;width:20%">💾 Memória-Memória — 1 instrução</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family:'Outfit';font-weight:700;width:28px;color:var(--blue);">2ª</span>
+          <div style="flex:1;background:#d1fae5;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-family:'Outfit';font-weight:600;width:30%">🗂️ Acumulador — 3 instruções</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family:'Outfit';font-weight:700;width:28px;color:var(--blue);">3ª</span>
+          <div style="flex:1;background:#fef3c7;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-family:'Outfit';font-weight:600;width:30%">🔀 Reg-Memória — 3 instruções</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family:'Outfit';font-weight:700;width:28px;color:var(--blue);">4ª</span>
+          <div style="flex:1;background:#fae8ff;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-family:'Outfit';font-weight:600;width:40%">📚 Pilha — 4 instruções</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-family:'Outfit';font-weight:700;width:28px;color:var(--blue);">5ª</span>
+          <div style="flex:1;background:#fee2e2;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-family:'Outfit';font-weight:600;width:40%">⚡ Reg-Registrador — 4 instruções</div>
+        </div>
+      </div>
+      <div class="box box-trap" style="margin-top:16px;">
+        <div class="box-title">⚠️ Lembre-se!</div>
+        Memória-Memória tem o <strong>menor número de instruções</strong>, mas é a mais <strong>lenta e complexa</strong>. Não suporta pipeline. Reg-Registrador tem mais instruções, mas é a mais usada e eficiente no mundo real.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Mapa Mental — O que cai em prova</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div class="box box-trap" style="margin:0">
+          <div class="box-title">⚠️ Pegadinhas clássicas</div>
+          <ul style="font-size:14px;padding-left:18px;margin-top:4px;">
+            <li>Menos instruções ≠ mais rápido</li>
+            <li>x86 é CISC por fora, RISC por dentro</li>
+            <li>JVM usa pilha (não registrador)</li>
+            <li>Acumulador = embarcados/simples</li>
+            <li>Mem-Mem não suporta pipeline</li>
+          </ul>
+        </div>
+        <div class="box box-tip" style="margin:0">
+          <div class="box-title">💡 Estratégia de prova</div>
+          <ul style="font-size:14px;padding-left:18px;margin-top:4px;">
+            <li>Decore os exemplos reais de cada tipo</li>
+            <li>Saiba as 4 instruções de cada arquitetura</li>
+            <li>Associe RISC → Reg-Reg → ARM → celular</li>
+            <li>Associe CISC → Reg-Mem → x86 → PC</li>
+            <li>Pipeline só funciona bem no RISC</li>
+          </ul>
+        </div>
+        <div class="box box-concept" style="margin:0">
+          <div class="box-title">📌 Termos-chave</div>
+          <ul style="font-size:14px;padding-left:18px;margin-top:4px;">
+            <li><strong>Operando</strong>: dado de entrada de uma instrução</li>
+            <li><strong>UAL</strong>: Unidade Aritmética e Lógica</li>
+            <li><strong>Pipeline</strong>: execução paralela de instruções</li>
+            <li><strong>LOAD</strong>: memória → registrador</li>
+            <li><strong>STORE</strong>: registrador → memória</li>
+          </ul>
+        </div>
+        <div class="box box-analogy" style="margin:0">
+          <div class="box-title">🍳 Analogias rápidas</div>
+          <ul style="font-size:14px;padding-left:18px;margin-top:4px;">
+            <li>Pilha = fila de pratos (só o de cima)</li>
+            <li>Acumulador = bloco de rascunho</li>
+            <li>Mem-Mem = buscar tudo no depósito</li>
+            <li>Reg-Mem = um na bancada, um no armário</li>
+            <li>Reg-Reg = tudo na bancada primeiro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /resumo -->
+
+  <!-- ===== TAB QUIZ ===== -->
+  <div id="tab-quiz" class="tab-panel">
+
+    <div class="score-bar">
+      <div>
+        <div class="score-num" id="score-display">0/10</div>
+        <div class="score-label">respostas corretas</div>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">↺ Reiniciar Quiz</button>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-q" id="q1">
+      <div class="quiz-num">Questão 1 · Objetiva</div>
+      <div class="quiz-text">Qual arquitetura de processador possui o MENOR número de instruções na tradução de C := A + B?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q1', 'Reg-Registrador tem 4 instruções. Mais instruções, porém cada uma é simples.')">Registrador-Registrador</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q1', 'Correto! Memória-Memória usa apenas 1 instrução: ADD C, B, A. Porém, essa compactação vem com custo de complexidade e lentidão.')">Memória-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q1', 'Pilha precisa de 4 instruções: PUSH A, PUSH B, ADD, POP C.')">Pilha</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q1', 'Acumulador usa 3 instruções: LOAD A, ADD B, STORE C.')">Acumulador</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-q" id="q2">
+      <div class="quiz-num">Questão 2 · Objetiva</div>
+      <div class="quiz-text">Qual arquitetura é usada pela JVM (Java Virtual Machine) e pelo WebAssembly?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q2', 'Reg-Registrador é típico de RISC e ARM, não de máquinas virtuais.')">Registrador-Registrador</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q2', 'Reg-Memória é típico de CISC como o x86.')">Registrador-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q2', 'Correto! A arquitetura de Pilha é usada em VMs que precisam enviar código pela internet, pois gera instruções compactas (menos bits), economizando largura de banda.')">Pilha</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q2', 'Acumulador é típico de microcontroladores embarcados como PIC.')">Acumulador</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-q" id="q3">
+      <div class="quiz-num">Questão 3 · Objetiva</div>
+      <div class="quiz-text">Os processadores da linha Intel x86 (Pentium, Core i3/i5/i7) são um exemplo de qual tipo de arquitetura?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q3', 'Pilha é usada em VMs como JVM, não em processadores desktop.')">Pilha</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q3', 'Memória-Memória é do VAX-11/780, processador dos anos 70/80.')">Memória-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q3', 'Correto! x86 é Registrador-Memória (CISC). Curiosidade: internamente, os processadores x86 modernos traduzem suas instruções CISC para micro-ops de um núcleo RISC interno.')">Registrador-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q3', 'Reg-Registrador é o padrão RISC, como ARM (celulares) e Apple M1.')">Registrador-Registrador</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-q" id="q4">
+      <div class="quiz-num">Questão 4 · Verdadeiro ou Falso</div>
+      <div class="quiz-text">AFIRMAÇÃO: "A arquitetura Memória-Memória é a mais eficiente em desempenho, pois usa o menor número de instruções."</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q4', 'FALSO é a resposta correta. Menos instruções ≠ mais rápido. Cada instrução Mem-Mem é extremamente pesada, acessa memória lenta múltiplas vezes e não suporta pipeline.')">Verdadeiro</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q4', 'Correto! A afirmação é FALSA. Memória-Memória tem o menor nº de instruções, MAS é a mais lenta e complexa. Não suporta pipeline. Esta é a pegadinha mais clássica do tema.')">Falso</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-q" id="q5">
+      <div class="quiz-num">Questão 5 · Objetiva</div>
+      <div class="quiz-text">Na arquitetura Registrador-Registrador (RISC), quais são as ÚNICAS instruções que fazem acesso à memória?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q5', 'ADD e SUB são operações aritméticas que ocorrem somente entre registradores no RISC.')">ADD e SUB</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q5', 'Correto! LOAD (memória → registrador) e STORE (registrador → memória) são as únicas instruções que acessam a memória. Toda a lógica acontece entre registradores.')">LOAD e STORE</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q5', 'PUSH e POP são operações da arquitetura de Pilha, não de Reg-Registrador.')">PUSH e POP</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q5', 'MOV pode existir, mas não é o par de instruções que define o acesso à memória no RISC.')">MOV e COPY</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q5"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-q" id="q6">
+      <div class="quiz-num">Questão 6 · Objetiva</div>
+      <div class="quiz-text">O processador PIC (usado em microcontroladores como Arduino) é um exemplo de qual arquitetura?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, true, 'q6', 'Correto! PIC usa arquitetura de Acumulador. É fácil de implementar, barato e é uma solução de compromisso entre custo e desempenho — ideal para embarcados.')">Acumulador</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q6', 'Reg-Registrador (RISC) é usado em processadores de alto desempenho como ARM, não em microcontroladores simples como PIC.')">Registrador-Registrador</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q6', 'Pilha é usada em máquinas virtuais (JVM), não em microcontroladores físicos.')">Pilha</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q6', 'Mem-Mem é do VAX-11/780, máquina mainframe dos anos 70/80.')">Memória-Memória</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q6"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-q" id="q7">
+      <div class="quiz-num">Questão 7 · Objetiva</div>
+      <div class="quiz-text">Qual arquitetura é considerada a mais disseminada entre os processadores comerciais ATUALMENTE, associada ao padrão RISC?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q7', 'Pilha é compacta para VMs, mas não é o padrão dominante em hardware físico atual.')">Pilha</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q7', 'Memória-Memória é praticamente obsoleta em hardware moderno.')">Memória-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q7', 'Reg-Memória (CISC) está presente no x86, mas não é considerada a mais disseminada no cenário atual geral.')">Registrador-Memória</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q7', 'Correto! Registrador-Registrador (RISC) é o modelo dominante hoje: ARM (celulares, tablets, Apple M), RISC-V, MIPS. Mais instruções no código, mas execução simples, rápida e eficiente.')">Registrador-Registrador</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q7"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-q" id="q8">
+      <div class="quiz-num">Questão 8 · Discursiva simulada</div>
+      <div class="quiz-text">Explique por que a arquitetura Memória-Memória tem baixo desempenho apesar de ter menos instruções de máquina.</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q8', 'Errado. O problema não é falta de registradores — é o custo de acessar a memória repetidamente em cada instrução.')">Porque não tem registradores, então fica limitada.</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q8', 'Correto! Cada instrução aritmética acessa a memória (lenta) múltiplas vezes: para ler A, ler B e escrever C. Além disso, a complexidade das instruções impede o uso de pipeline, que é a técnica de execução paralela que torna os processadores modernos rápidos.')">Porque cada instrução acessa memória múltiplas vezes e não suporta pipeline.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q8', 'Parcialmente correto, mas o ponto central é a incapacidade de usar pipeline — não apenas a velocidade da memória isoladamente.')">Porque a memória RAM é lenta e não há cache.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q8', 'Não. As instruções Mem-Mem são extremamente complexas, não simples. A simplicidade é vantagem do RISC/Reg-Reg.')">Porque as instruções são muito simples e fracas.</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q8"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-q" id="q9">
+      <div class="quiz-num">Questão 9 · Objetiva</div>
+      <div class="quiz-text">Na arquitetura de Pilha, o que a instrução "POP" faz?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q9', 'PUSH coloca no topo. POP faz o oposto.')">Coloca um dado no topo da pilha.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q9', 'Isso seria um LOAD, não um POP.')">Carrega dado da memória para a pilha.</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q9', 'Correto! POP retira o elemento do topo da pilha. No exemplo C := A + B: PUSH A, PUSH B, ADD (some os dois do topo), POP C (guarda o resultado em C).')">Retira o dado do topo da pilha.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q9', 'Isso seria um STORE, não um POP.')">Salva o resultado em um registrador.</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q9"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-q" id="q10">
+      <div class="quiz-num">Questão 10 · Prática / Análise</div>
+      <div class="quiz-text">Um aluno afirma: "Os processadores ARM dos celulares são CISC, assim como os Intel x86". Essa afirmação é:</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q10', 'Não está correta. ARM é RISC, x86 é CISC. São opostos na filosofia de design.')">Correta, pois ambos são processadores modernos.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q10', 'Não está parcialmente correta. ARM é claramente RISC, não há ambiguidade nisso.')">Parcialmente correta, pois ARM pode ser os dois.</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q10', 'Correto! A afirmação está completamente errada. ARM é RISC (Registrador-Registrador), por isso é eficiente em energia e domina celulares. x86 é CISC (Registrador-Memória), mas com núcleo RISC interno. São filosofias opostas.')">Incorreta. ARM é RISC, não CISC.</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q10', 'Não é verdade. A diferença entre CISC e RISC é bem definida e documentada.')">Correta, pois CISC e RISC são iguais na prática.</button>
+      </div>
+      <div class="quiz-feedback" id="fb-q10"></div>
+    </div>
+
+  </div><!-- /quiz -->
+
+</div><!-- /wrapper -->
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  let scores = {};
+
+  function answer(btn, correct, qid, explanation) {
+    const qEl = document.getElementById(qid);
+    if (qEl.dataset.answered) return;
+    qEl.dataset.answered = '1';
+
+    const opts = qEl.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = true; });
+
+    if (correct) {
+      btn.classList.add('correct-opt');
+      qEl.classList.add('correct');
+      if (!scores[qid]) { scores[qid] = true; updateScore(); }
+    } else {
+      btn.classList.add('wrong-opt');
+      qEl.classList.add('wrong');
+      // highlight correct
+      opts.forEach(o => {
+        if (o.onclick && o.onclick.toString().includes('true')) o.classList.add('correct-opt');
+      });
+    }
+
+    const fb = document.getElementById('fb-' + qid);
+    fb.textContent = (correct ? '✅ ' : '❌ ') + explanation;
+    fb.className = 'quiz-feedback show ' + (correct ? 'ok' : 'nok');
+  }
+
+  function updateScore() {
+    const count = Object.keys(scores).length;
+    document.getElementById('score-display').textContent = count + '/10';
+  }
+
+  function resetQuiz() {
+    scores = {};
+    updateScore();
+    document.querySelectorAll('.quiz-q').forEach(q => {
+      delete q.dataset.answered;
+      q.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.quiz-opt').forEach(o => {
+      o.disabled = false;
+      o.classList.remove('correct-opt', 'wrong-opt');
+    });
+    document.querySelectorAll('.quiz-feedback').forEach(fb => {
+      fb.className = 'quiz-feedback';
+      fb.textContent = '';
+    });
+  }
+</script>
+</body>
+</html>

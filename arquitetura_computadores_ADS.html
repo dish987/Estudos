@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitetura de Computadores — ADS 1º Período</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arqComp.css">
+<link rel="stylesheet" href="botoes.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">ADS · 1º Período · Manutenção de Computadores</div>
+  <h1>🖥️ Introdução à Arquitetura de Computadores</h1>
+  <p>Material de estudo completo · Baseado nas aulas do Prof. Me. Álvaro Leonel · Faculdade Donaduzzi</p>
+</div>
+
+<div class="containerBotoes">
+  <a href="index.html" class="btn btn-gradient">Sistema Operacional</a>
+  <a href="logica_digital_ads.html" class="btn btn-gradient">Logica Digital</a>
+  <a href="arquitetura_computadores_ADS.html" class="btn btn-gradient">Arq Computadores</a>
+  <a href="arquitetura_processadores.html" class="btn btn-gradient">Arq Processadores</a>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-scroll">
+    <button class="tab-btn active" onclick="showTab('teoria')">📚 Teoria Geral</button>
+    <button class="tab-btn" onclick="showTab('vonneumann')">🧠 Von Neumann</button>
+    <button class="tab-btn" onclick="showTab('harvard')">🔀 Harvard</button>
+    <button class="tab-btn" onclick="showTab('barramento')">🚌 Barramento</button>
+    <button class="tab-btn" onclick="showTab('processador')">⚙️ Processador</button>
+    <button class="tab-btn" onclick="showTab('memoria')">💾 Memória</button>
+    <button class="tab-btn" onclick="showTab('ciclo')">🔄 Ciclo de Instrução</button>
+    <button class="tab-btn" onclick="showTab('hardware')">🔧 Hardware Moderno</button>
+    <button class="tab-btn" onclick="showTab('exemplos')">💡 Exemplos Reais</button>
+    <button class="tab-btn" onclick="showTab('resumo')">📋 Resumo</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ======= ABA: TEORIA GERAL ======= -->
+<div id="tab-teoria" class="tab-pane active">
+  <h2>📚 Fundamentos: O que é um Computador?</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Conceito-Chave</span>
+    <strong>Computador</strong> = equipamento que <strong>recebe</strong>, <strong>processa</strong> e <strong>retorna</strong> informações ao usuário, transformando-as segundo as instruções de um <strong>programa</strong>.
+  </div>
+
+  <div class="box box-analogia">
+    <span class="box-label">🍳 Analogia: A Cozinha</span>
+    Pense no computador como uma cozinha industrial.<br>
+    • <strong>Entrada</strong> = os ingredientes brutos que chegam (teclado, microfone)<br>
+    • <strong>Processador</strong> = o chef que executa a receita passo a passo<br>
+    • <strong>Memória RAM</strong> = a bancada de trabalho (temporária, limpa ao fechar o restaurante)<br>
+    • <strong>HD/SSD</strong> = a despensa (guarda tudo mesmo quando o restaurante fecha)<br>
+    • <strong>Saída</strong> = o prato pronto servido na mesa (monitor, impressora)
+  </div>
+
+  <div class="card">
+    <h3>O que é um Programa?</h3>
+    <p>Um programa é um <strong>conjunto de instruções e dados</strong> carregados na memória em <strong>formato binário</strong> (0s e 1s). Ele define como o computador vai interagir com o usuário e quais tarefas serão realizadas.</p>
+
+    <div class="box box-conceito">
+      <span class="box-label">🔑 Fluxo de Criação de um Programa</span>
+      <strong>Programador escreve em Python/C/Java</strong> → <strong>Compilador traduz</strong> → <strong>Linguagem de Máquina (binário)</strong> → <strong>Processador executa</strong>
+    </div>
+
+    <div class="box box-pegadinha">
+      <span class="box-label">⚠️ Pegadinha de Prova</span>
+      Muita gente confunde: o <strong>compilador</strong> traduz linguagem de alto nível (Python, C) para linguagem de máquina. O <strong>processador NÃO entende Python diretamente</strong> — ele só entende 0s e 1s (linguagem de máquina).
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Von Neumann: O Pai do Computador Moderno</h3>
+    <p>John von Neumann propôs o modelo que usamos até hoje: o <strong>programa armazenado na memória</strong>. Antes disso, computadores eram reprogramados fisicamente (trocando cabos!). A grande sacada foi: <em>"E se o próprio programa ficasse na memória, assim como os dados?"</em></p>
+
+    <div class="highlight-row">
+      <div class="highlight-chip">
+        <div class="chip-icon">🧮</div>
+        <div class="chip-label">Unidade Aritmética e Lógica</div>
+        <div class="chip-val">Faz os cálculos</div>
+      </div>
+      <div class="highlight-chip">
+        <div class="chip-icon">🎛️</div>
+        <div class="chip-label">Unidade de Controle</div>
+        <div class="chip-val">Coordena tudo</div>
+      </div>
+      <div class="highlight-chip">
+        <div class="chip-icon">🗂️</div>
+        <div class="chip-label">Memória</div>
+        <div class="chip-val">Guarda dados e instruções</div>
+      </div>
+      <div class="highlight-chip">
+        <div class="chip-icon">⌨️</div>
+        <div class="chip-label">Entrada</div>
+        <div class="chip-val">Recebe dados</div>
+      </div>
+      <div class="highlight-chip">
+        <div class="chip-icon">🖥️</div>
+        <div class="chip-label">Saída</div>
+        <div class="chip-val">Exibe resultados</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Teoria Geral</h4>
+    <ul class="check">
+      <li>Computador = recebe + processa + retorna informações</li>
+      <li>Programa = instruções + dados em binário na memória</li>
+      <li>Compilador converte linguagem de alto nível → linguagem de máquina</li>
+      <li>Von Neumann propôs o modelo de programa armazenado em memória</li>
+      <li>5 unidades clássicas: UAL, Controle, Memória, Entrada, Saída</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======= ABA: VON NEUMANN ======= -->
+<div id="tab-vonneumann" class="tab-pane">
+  <h2>🧠 Arquitetura de Von Neumann</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Definição</span>
+    Modelo onde <strong>dados e instruções compartilham a mesma memória</strong> e o mesmo barramento de comunicação. Proposto por John von Neumann em 1945.
+  </div>
+
+  <div class="card">
+    <h3>As 5 Unidades do Modelo Original</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Unidade Aritmética e Lógica (UAL/ALU)</strong><br>
+          Executa as <strong>10 operações fundamentais</strong> definidas por Von Neumann: soma, subtração, multiplicação, divisão, raiz quadrada, movimentação de dados, verificação de sinal, conversão decimal↔binário, etc.<br>
+          <span class="tag tag-blue">É o "calculista" do computador</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Unidade de Controle (UC)</strong><br>
+          Responsável pelo <strong>sequenciamento das operações</strong>, transferência de dados e instruções, e controle das demais unidades. É o "maestro da orquestra".<br>
+          <span class="tag tag-purple">Coordena sem executar diretamente</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Memória</strong><br>
+          Armazena <strong>instruções, dados de entrada, tabelas de referência e resultados intermediários</strong>. Aqui está a grande inovação: dados e instruções ficam <em>juntos</em> na mesma memória, em endereços diferentes.<br>
+          <span class="tag tag-green">Armazenamento temporário unificado</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Entrada</strong><br>
+          Transfere informação do mundo externo <strong>para a memória</strong>. <em>Nunca diretamente para a Unidade de Controle!</em><br>
+          <span class="tag tag-red">Sempre vai para memória primeiro</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <strong>Saída</strong><br>
+          Transfere informação <strong>da memória para o mundo externo</strong>. Também <em>nunca diretamente da Unidade de Controle!</em><br>
+          <span class="tag tag-red">Sempre vem da memória</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Diagrama Von Neumann (interpretado)</h3>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+        <!-- Memória Central -->
+        <rect x="190" y="100" width="140" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="260" y="132" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="700" fill="#2563eb">Memória</text>
+        <text x="260" y="152" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#6c757d">dados + instruções</text>
+        <!-- UAL -->
+        <rect x="190" y="20" width="140" height="60" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="260" y="47" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">Unidade</text>
+        <text x="260" y="65" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">Aritmética e Lógica</text>
+        <!-- UC -->
+        <rect x="190" y="220" width="140" height="60" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+        <text x="260" y="247" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#d97706">Unidade de</text>
+        <text x="260" y="265" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#d97706">Controle</text>
+        <!-- Entrada -->
+        <rect x="20" y="110" width="100" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="70" y="132" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#16a34a">Entrada</text>
+        <text x="70" y="150" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#6c757d">teclado, mic</text>
+        <!-- Saída -->
+        <rect x="400" y="110" width="100" height="50" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="450" y="132" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#dc2626">Saída</text>
+        <text x="450" y="150" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#6c757d">monitor, imp.</text>
+        <!-- Setas Memória ↔ UAL -->
+        <line x1="260" y1="100" x2="260" y2="80" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="255" y1="80" x2="255" y2="100" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr2)"/>
+        <!-- Setas Memória ↔ UC -->
+        <line x1="260" y1="170" x2="260" y2="220" stroke="#d97706" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="255" y1="220" x2="255" y2="170" stroke="#d97706" stroke-width="2" marker-end="url(#arr4)"/>
+        <!-- Entrada → Memória -->
+        <line x1="120" y1="135" x2="190" y2="135" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrG)"/>
+        <!-- Memória → Saída -->
+        <line x1="330" y1="135" x2="400" y2="135" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrR)"/>
+        <!-- Labels -->
+        <text x="155" y="125" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#16a34a">dados</text>
+        <text x="365" y="125" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#dc2626">resultados</text>
+        <!-- Arrows defs -->
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7c3aed"/></marker>
+          <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#7c3aed"/></marker>
+          <marker id="arr3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/></marker>
+          <marker id="arr4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#d97706"/></marker>
+          <marker id="arrG" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/></marker>
+          <marker id="arrR" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+        </defs>
+      </svg>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:10px;">A Memória está no centro — tudo passa por ela. A UC coordena, mas não processa. A UAL processa, mas não decide o fluxo.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Como Funciona: Passo a Passo</h3>
+    <p>Imagine que você quer calcular <code>2 + 3</code> em Python. Veja o que acontece internamente:</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div>Você digita <code>print(2+3)</code> → <strong>Entrada</strong> → dados vão para a <strong>Memória</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div>A <strong>Unidade de Controle</strong> lê as instruções da Memória e diz: "Preciso somar 2 e 3"</div></div>
+      <div class="step"><div class="step-num">3</div><div>A UC manda os números para a <strong>UAL</strong>: "Faça 2 + 3"</div></div>
+      <div class="step"><div class="step-num">4</div><div>A <strong>UAL</strong> calcula e devolve 5 para a <strong>Memória</strong></div></div>
+      <div class="step"><div class="step-num">5</div><div>A <strong>Memória</strong> manda o resultado 5 para a <strong>Saída</strong> → aparece na tela</div></div>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <span class="box-label">⚠️ Pegadinha Clássica de Prova</span>
+    <strong>Gargalo de Von Neumann:</strong> Como dados e instruções compartilham o <em>mesmo barramento</em>, o processador fica ocioso esperando dados da memória. Isso é chamado de "gargalo de Von Neumann" — uma limitação fundamental desse modelo. A <strong>arquitetura Harvard</strong> surgiu como solução para isso.
+  </div>
+
+  <div class="box box-dica">
+    <span class="box-label">💡 Dica de Prova</span>
+    Na prova, se aparecer "dados e instruções na mesma memória" → é Von Neumann. Se aparecer "memórias separadas para dados e instruções" → é Harvard. Guarde isso!
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Von Neumann</h4>
+    <ul class="check">
+      <li>5 unidades: UAL, UC, Memória, Entrada, Saída</li>
+      <li>Dados e instruções na MESMA memória (endereços diferentes)</li>
+      <li>Entrada sempre vai para a Memória (nunca direto para UC)</li>
+      <li>Saída sempre vem da Memória (nunca direto da UC)</li>
+      <li>Gargalo: barramento compartilhado = lentidão</li>
+      <li>UAL tinha 10 operações fundamentais no modelo original</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Von Neumann</h3>
+    <div class="quiz-q" id="vn1">
+      <div class="q-text">1. No modelo de Von Neumann, para onde as informações de entrada devem ser enviadas primeiramente?</div>
+      <div onclick="answer('vn1','a','b')" class="quiz-opt" data-opt="a">A) Diretamente para a Unidade de Controle</div>
+      <div onclick="answer('vn1','b','b')" class="quiz-opt" data-opt="b">B) Para a Memória</div>
+      <div onclick="answer('vn1','c','b')" class="quiz-opt" data-opt="c">C) Para a UAL</div>
+      <div onclick="answer('vn1','d','b')" class="quiz-opt" data-opt="d">D) Para a Saída</div>
+      <div class="quiz-feedback ok" id="vn1-ok">✅ Correto! No modelo de Von Neumann, todas as transferências de entrada devem ser feitas <strong>para a memória</strong>, nunca diretamente para a Unidade de Controle.</div>
+      <div class="quiz-feedback err" id="vn1-err">❌ Errado! A resposta é B. Tanto a entrada quanto a saída passam sempre pela Memória — essa é uma regra fundamental do modelo.</div>
+    </div>
+    <div class="quiz-q" id="vn2">
+      <div class="q-text">2. Qual unidade do modelo de Von Neumann é responsável por operações como soma, subtração e raiz quadrada?</div>
+      <div onclick="answer('vn2','a','a')" class="quiz-opt" data-opt="a">A) Unidade Aritmética e Lógica (UAL)</div>
+      <div onclick="answer('vn2','b','a')" class="quiz-opt" data-opt="b">B) Unidade de Controle</div>
+      <div onclick="answer('vn2','c','a')" class="quiz-opt" data-opt="c">C) Memória</div>
+      <div onclick="answer('vn2','d','a')" class="quiz-opt" data-opt="d">D) Unidade de Saída</div>
+      <div class="quiz-feedback ok" id="vn2-ok">✅ Correto! A UAL executa as operações aritméticas (soma, subtração, multiplicação, divisão, raiz quadrada) e lógicas. Von Neumann definiu 10 operações fundamentais para ela.</div>
+      <div class="quiz-feedback err" id="vn2-err">❌ Errado! A resposta é A. A Unidade de Controle apenas coordena — quem executa os cálculos é a UAL.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: HARVARD ======= -->
+<div id="tab-harvard" class="tab-pane">
+  <h2>🔀 Arquitetura Harvard</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Definição</span>
+    Arquitetura onde <strong>instruções e dados ficam em memórias fisicamente separadas</strong>, com barramentos independentes. Surgiu para resolver o gargalo do modelo Von Neumann.
+  </div>
+
+  <div class="box box-analogia">
+    <span class="box-label">🚗 Analogia: Rodovias Separadas</span>
+    No modelo Von Neumann, instruções e dados disputam a mesma estrada → engarrafamento.<br>
+    Na arquitetura Harvard, cada um tem sua própria rodovia → tráfego fluido, mais velocidade!<br>
+    <em>É como ter uma via expressa só para instruções e outra só para dados.</em>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Diagrama Harvard (interpretado)</h3>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;">
+        <!-- UC central -->
+        <rect x="200" y="100" width="160" height="70" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+        <text x="280" y="132" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="700" fill="#d97706">Unidade de</text>
+        <text x="280" y="150" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="700" fill="#d97706">Controle</text>
+        <!-- UAL -->
+        <rect x="200" y="20" width="160" height="55" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="280" y="45" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">Unidade</text>
+        <text x="280" y="62" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#7c3aed">Aritmética e Lógica</text>
+        <!-- Memória de Instruções -->
+        <rect x="20" y="108" width="140" height="55" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="90" y="131" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#2563eb">Memória de</text>
+        <text x="90" y="149" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#2563eb">Instruções</text>
+        <!-- Memória de Dados -->
+        <rect x="400" y="108" width="140" height="55" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="470" y="131" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#16a34a">Memória de</text>
+        <text x="470" y="149" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#16a34a">Dados</text>
+        <!-- Entrada/Saída -->
+        <rect x="200" y="210" width="160" height="50" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="280" y="232" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#dc2626">Entrada e Saída</text>
+        <text x="280" y="250" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#6c757d">periféricos</text>
+        <!-- Setas -->
+        <line x1="160" y1="135" x2="200" y2="135" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bA)"/>
+        <line x1="360" y1="135" x2="400" y2="135" stroke="#16a34a" stroke-width="2.5" marker-end="url(#bB)"/>
+        <line x1="380" y1="130" x2="360" y2="130" stroke="#16a34a" stroke-width="2" marker-end="url(#bC)"/>
+        <line x1="280" y1="100" x2="280" y2="75" stroke="#7c3aed" stroke-width="2" marker-end="url(#bD)"/>
+        <line x1="275" y1="75" x2="275" y2="100" stroke="#7c3aed" stroke-width="2" marker-end="url(#bE)"/>
+        <line x1="280" y1="170" x2="280" y2="210" stroke="#dc2626" stroke-width="2" marker-end="url(#bF)"/>
+        <line x1="275" y1="210" x2="275" y2="170" stroke="#dc2626" stroke-width="2" marker-end="url(#bG)"/>
+        <!-- Separação visual destacando os dois caminhos -->
+        <text x="90" y="185" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#2563eb">barramento de instruções</text>
+        <text x="470" y="185" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#16a34a">barramento de dados</text>
+        <defs>
+          <marker id="bA" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+          <marker id="bB" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/></marker>
+          <marker id="bC" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/></marker>
+          <marker id="bD" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7c3aed"/></marker>
+          <marker id="bE" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#7c3aed"/></marker>
+          <marker id="bF" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+          <marker id="bG" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#dc2626"/></marker>
+        </defs>
+      </svg>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Note que a Unidade de Controle fica no centro e acessa as duas memórias por caminhos INDEPENDENTES.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Comparativo: Von Neumann × Harvard</h3>
+    <table>
+      <tr><th>Característica</th><th>Von Neumann</th><th>Harvard</th></tr>
+      <tr><td>Memória</td><td>Uma única memória</td><td>Duas memórias separadas</td></tr>
+      <tr><td>Barramento</td><td>Compartilhado (dados+instruções)</td><td>Independentes por tipo</td></tr>
+      <tr><td>Velocidade</td><td>Mais lenta (gargalo)</td><td>Mais rápida (paralelo)</td></tr>
+      <tr><td>Complexidade</td><td>Mais simples</td><td>Mais complexa</td></tr>
+      <tr><td>Onde é usada</td><td>PCs tradicionais (base)</td><td>Microcontroladores, DSPs, Arduino</td></tr>
+      <tr><td>Flexibilidade</td><td>Alta (programa pode se modificar)</td><td>Menor (instruções protegidas)</td></tr>
+    </table>
+  </div>
+
+  <div class="box box-exemplo">
+    <span class="box-label">💡 Exemplo Real</span>
+    <strong>Arduino e microcontroladores AVR</strong> usam arquitetura Harvard. A memória de programa (Flash, onde fica seu código) é separada da memória de dados (SRAM, onde ficam as variáveis). É por isso que o Arduino consegue executar código de forma eficiente mesmo com hardware simples.
+  </div>
+
+  <div class="box box-pegadinha">
+    <span class="box-label">⚠️ Pegadinha de Prova</span>
+    Processadores modernos de PC (Intel/AMD) são baseados em Von Neumann, MAS internamente podem usar caches separados para dados e instruções (L1d e L1i) — isso é chamado de <strong>Harvard Modificado</strong>. A questão costuma perguntar sobre o modelo conceitual, não a implementação interna do cache!
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Harvard</h4>
+    <ul class="check">
+      <li>Memórias FISICAMENTE separadas: uma para instruções, uma para dados</li>
+      <li>Barramentos independentes → busca de instrução e acesso a dado simultâneos</li>
+      <li>Mais rápida que Von Neumann, porém mais complexa</li>
+      <li>Usada em microcontroladores (Arduino, PIC, AVR, DSPs)</li>
+      <li>PCs modernos usam Harvard Modificado nos caches (L1)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Harvard</h3>
+    <div class="quiz-q" id="hv1">
+      <div class="q-text">1. Qual é a principal diferença entre as arquiteturas Von Neumann e Harvard?</div>
+      <div onclick="answer('hv1','a','b')" class="quiz-opt" data-opt="a">A) Harvard não possui Unidade de Controle</div>
+      <div onclick="answer('hv1','b','b')" class="quiz-opt" data-opt="b">B) Harvard usa memórias fisicamente separadas para dados e instruções</div>
+      <div onclick="answer('hv1','c','b')" class="quiz-opt" data-opt="c">C) Von Neumann é mais rápida que Harvard</div>
+      <div onclick="answer('hv1','d','b')" class="quiz-opt" data-opt="d">D) Harvard não usa barramento</div>
+      <div class="quiz-feedback ok" id="hv1-ok">✅ Perfeito! Em Harvard, dados e instruções ficam em <strong>memórias fisicamente separadas</strong>, com barramentos independentes, permitindo acesso simultâneo e eliminando o gargalo.</div>
+      <div class="quiz-feedback err" id="hv1-err">❌ Errado! A resposta é B. Ambas têm UC; Harvard é geralmente mais rápida (não mais lenta); e ela usa barramentos — só que separados.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: BARRAMENTO ======= -->
+<div id="tab-barramento" class="tab-pane">
+  <h2>🚌 Modelo de Barramento de Sistema</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 O que é o Barramento?</span>
+    É o conjunto de fios/trilhas que conecta processador, memória e dispositivos de E/S. O modelo de barramento foi o <strong>refinamento do modelo Von Neumann</strong>, agrupando UC + UAL + registradores em um único componente: o <strong>processador</strong>.
+  </div>
+
+  <div class="box box-analogia">
+    <span class="box-label">🏙️ Analogia: Sistema de Metrô</span>
+    O barramento é como o sistema de metrô de uma cidade:<br>
+    • <strong>Barramento de Endereço</strong> = o mapa do metrô (indica ONDE você quer ir)<br>
+    • <strong>Barramento de Dados</strong> = os vagões transportando passageiros (o QUÊ está sendo transportado)<br>
+    • <strong>Barramento de Controle</strong> = os sinais de semáforo e despacho (COMO e QUANDO os trens operam)
+  </div>
+
+  <div class="card">
+    <h3>Os 3 Barramentos do Sistema</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <div style="font-size:24px;margin-bottom:8px;">🗺️</div>
+        <h4 style="color:var(--blue)">Barramento de Endereço</h4>
+        <p style="font-size:13px;">Indica <strong>ONDE</strong> na memória os dados serão lidos ou escritos. É <strong>unidirecional</strong> — vai do processador para memória/E/S. O tamanho do barramento de endereço determina quanta memória pode ser acessada.</p>
+        <span class="tag tag-blue">Unidirecional</span>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:24px;margin-bottom:8px;">📦</div>
+        <h4 style="color:var(--green)">Barramento de Dados</h4>
+        <p style="font-size:13px;">Transporta os <strong>dados</strong> propriamente ditos entre processador, memória e E/S. É <strong>bidirecional</strong> — dados podem ir e vir. Sua largura (8, 16, 32, 64 bits) define quantos dados trafegam por vez.</p>
+        <span class="tag tag-green">Bidirecional</span>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:24px;margin-bottom:8px;">🚦</div>
+        <h4 style="color:var(--orange)">Barramento de Controle</h4>
+        <p style="font-size:13px;">Transporta sinais de <strong>leitura/escrita</strong>, sincronização, interrupções e <strong>arbitragem</strong> (quem usa o barramento agora). Evita conflitos quando múltiplos componentes tentam usar o barramento ao mesmo tempo.</p>
+        <span class="tag tag-purple">Arbitragem</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Diagrama do Barramento de Sistema</h3>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;">
+        <!-- 3 componentes principais -->
+        <rect x="20" y="20" width="140" height="55" rx="8" fill="#1e3a8a" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="90" y="45" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="white">Processador</text>
+        <text x="90" y="62" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#bfdbfe">CPU</text>
+
+        <rect x="210" y="20" width="140" height="55" rx="8" fill="#065f46" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="280" y="45" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="white">Memória</text>
+        <text x="280" y="62" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#bbf7d0">RAM / ROM</text>
+
+        <rect x="400" y="20" width="140" height="55" rx="8" fill="#7c2d12" stroke="#d97706" stroke-width="1.5"/>
+        <text x="470" y="37" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="white">Unidade de</text>
+        <text x="470" y="52" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="white">Entrada/Saída</text>
+        <text x="470" y="67" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#fde68a">periféricos</text>
+
+        <!-- Barramento Endereço -->
+        <rect x="20" y="100" width="520" height="18" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="1"/>
+        <text x="280" y="113" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">BARRAMENTO DE ENDEREÇO (unidirecional) →</text>
+
+        <!-- Barramento Dados -->
+        <rect x="20" y="128" width="520" height="18" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1"/>
+        <text x="280" y="141" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#065f46">BARRAMENTO DE DADOS (bidirecional) ↔</text>
+
+        <!-- Barramento Controle -->
+        <rect x="20" y="156" width="520" height="18" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+        <text x="280" y="169" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#92400e">BARRAMENTO DE CONTROLE (leitura/escrita/sincronização)</text>
+
+        <!-- Conexões verticais dos componentes -->
+        <line x1="90" y1="75" x2="90" y2="100" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="90" y1="100" x2="90" y2="128" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="90" y1="128" x2="90" y2="156" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="280" y1="75" x2="280" y2="100" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="280" y1="100" x2="280" y2="128" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="280" y1="128" x2="280" y2="156" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="470" y1="75" x2="470" y2="100" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="470" y1="100" x2="470" y2="128" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="470" y1="128" x2="470" y2="156" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Arbitragem do Barramento</h3>
+    <p>Quando múltiplos componentes tentam usar o barramento ao mesmo tempo, pode ocorrer conflito. A <strong>arbitragem</strong> resolve isso determinando quem tem prioridade.</p>
+    <div class="box box-analogia">
+      <span class="box-label">🚦 Analogia: Cruzamento sem semáforo</span>
+      Imagine dois carros chegando ao cruzamento ao mesmo tempo. Quem passa primeiro? Precisa de uma regra (arbitragem). No computador, os sinais de controle definem a ordem de acesso ao barramento.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Evolução: Ponte Norte e Ponte Sul</h3>
+    <p>Nos PCs de gerações anteriores, o chipset era dividido em dois chips:</p>
+    <table>
+      <tr><th>Componente</th><th>Função</th><th>O que controlava</th></tr>
+      <tr><td><strong>Ponte Norte (Northbridge)</strong></td><td>Dispositivos RÁPIDOS</td><td>Processador, Memória RAM, Placa de Vídeo (AGP/PCIe)</td></tr>
+      <tr><td><strong>Ponte Sul (Southbridge)</strong></td><td>Dispositivos LENTOS</td><td>Disco (SATA), USB, PCI, Áudio, Rede, BIOS</td></tr>
+    </table>
+    <div class="box box-dica">
+      <span class="box-label">💡 Hoje em dia</span>
+      Nos processadores modernos (Intel desde Nehalem, AMD desde Ryzen), a <strong>Ponte Norte foi incorporada dentro do próprio chip do processador</strong>. O controlador de memória e o controlador PCIe vivem agora dentro da CPU. A Ponte Sul virou o <strong>chipset PCH (Platform Controller Hub)</strong> da Intel.
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <span class="box-label">⚠️ Pegadinha de Prova</span>
+    O barramento de dados é <strong>bidirecional</strong>. O barramento de endereços é <strong>unidirecional</strong> (só o processador/E/S envia endereços para a memória, nunca ao contrário). Confundir isso é erro clássico!
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Barramento</h4>
+    <ul class="check">
+      <li>3 barramentos: Endereço (unidirecional), Dados (bidirecional), Controle</li>
+      <li>Controle inclui: leitura/escrita, sincronização, interrupção, arbitragem</li>
+      <li>Arbitragem = mecanismo que evita conflito de acesso ao barramento</li>
+      <li>Ponte Norte (rápido) + Ponte Sul (lento) = chipset clássico</li>
+      <li>Modernamente: Ponte Norte dentro do processador; Ponte Sul = PCH</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Barramento</h3>
+    <div class="quiz-q" id="ba1">
+      <div class="q-text">1. Qual barramento é responsável por indicar a posição na memória onde os dados serão lidos ou escritos?</div>
+      <div onclick="answer('ba1','a','a')" class="quiz-opt" data-opt="a">A) Barramento de Endereço</div>
+      <div onclick="answer('ba1','b','a')" class="quiz-opt" data-opt="b">B) Barramento de Dados</div>
+      <div onclick="answer('ba1','c','a')" class="quiz-opt" data-opt="c">C) Barramento de Controle</div>
+      <div onclick="answer('ba1','d','a')" class="quiz-opt" data-opt="d">D) Barramento USB</div>
+      <div class="quiz-feedback ok" id="ba1-ok">✅ Correto! O barramento de endereço indica o "endereço postal" na memória — onde exatamente os dados devem ser lidos ou escritos.</div>
+      <div class="quiz-feedback err" id="ba1-err">❌ Errado! A resposta é A. O barramento de DADOS transporta o conteúdo; o de ENDEREÇO indica o local; o de CONTROLE gerencia o processo.</div>
+    </div>
+    <div class="quiz-q" id="ba2">
+      <div class="q-text">2. O que é "arbitragem do barramento"?</div>
+      <div onclick="answer('ba2','a','b')" class="quiz-opt" data-opt="a">A) O processo de aumentar a velocidade do barramento</div>
+      <div onclick="answer('ba2','b','b')" class="quiz-opt" data-opt="b">B) O mecanismo que determina qual componente pode usar o barramento em determinado momento, evitando conflitos</div>
+      <div onclick="answer('ba2','c','b')" class="quiz-opt" data-opt="c">C) A compressão de dados no barramento</div>
+      <div onclick="answer('ba2','d','b')" class="quiz-opt" data-opt="d">D) A divisão do barramento em sub-barramentos</div>
+      <div class="quiz-feedback ok" id="ba2-ok">✅ Perfeito! A arbitragem garante que apenas um componente use o barramento por vez, evitando colisões de dados.</div>
+      <div class="quiz-feedback err" id="ba2-err">❌ Errado! Arbitragem = controle de acesso = definir quem usa o barramento e quando. É um mecanismo de resolução de conflitos.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: PROCESSADOR ======= -->
+<div id="tab-processador" class="tab-pane">
+  <h2>⚙️ O Processador em Profundidade</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Definição</span>
+    O processador é o <strong>componente principal</strong> do computador, responsável pela interpretação e execução de instruções em linguagem de máquina, controlando todos os demais componentes.
+  </div>
+
+  <div class="box box-analogia">
+    <span class="box-label">🧠 Analogia: O Cérebro + Braços</span>
+    O processador é o "cérebro" do computador — mas não apenas pensa: ele também coordena, calcula e decide. Se o computador fosse um restaurante, o processador seria o <strong>chef + gerente + caixa</strong> ao mesmo tempo: executa, delega e controla.
+  </div>
+
+  <div class="card">
+    <h3>Componentes Internos do Processador</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>🎛️ Unidade de Controle (UC)</h4>
+        <p style="font-size:13px;">Coordena a execução das instruções. Diz à UAL o que calcular, à memória o que buscar. É o "maestro" que não toca nenhum instrumento, mas rege toda a orquestra.</p>
+      </div>
+      <div class="mini-card">
+        <h4>🧮 Unidade Aritmética e Lógica (UAL/ALU)</h4>
+        <p style="font-size:13px;">Executa as operações matemáticas (soma, subtração, multiplicação, divisão) e lógicas (AND, OR, NOT). É o "calculista" do processador.</p>
+      </div>
+      <div class="mini-card">
+        <h4>📋 Registradores</h4>
+        <p style="font-size:13px;">Memórias ultrarrápidas e minúsculas <strong>dentro</strong> do processador. São usados para guardar temporariamente os valores em uso. Muito mais rápidos que a RAM.</p>
+      </div>
+      <div class="mini-card">
+        <h4>⏱️ Relógio (Clock)</h4>
+        <p style="font-size:13px;">Sincroniza todas as operações do processador. Medido em GHz. Quanto maior, mais operações por segundo. Limitado pelo calor gerado e atraso nos transistores.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Registradores Especiais — O que cai em prova!</h3>
+    <table>
+      <tr><th>Registrador</th><th>Sigla</th><th>Função</th><th>Visível ao programador?</th></tr>
+      <tr><td>Apontador de Instruções</td><td><strong>PC</strong> (Program Counter)</td><td>Guarda o endereço da <strong>PRÓXIMA</strong> instrução a executar</td><td>Geralmente não</td></tr>
+      <tr><td>Registrador de Instrução</td><td><strong>RI</strong></td><td>Guarda a instrução que está sendo executada <strong>agora</strong></td><td>Não (transparente)</td></tr>
+      <tr><td>Acumulador</td><td><strong>AC</strong></td><td>Registrador único em processadores simples — armazena resultado da UAL</td><td>Sim</td></tr>
+      <tr><td>Apontador de Pilha</td><td><strong>SP</strong> (Stack Pointer)</td><td>Aponta para o topo da pilha na memória</td><td>Sim (indiretamente)</td></tr>
+      <tr><td>Banco de Registradores</td><td>—</td><td>Conjunto de registradores gerais usados como operandos</td><td>Sim</td></tr>
+    </table>
+
+    <div class="box box-pegadinha">
+      <span class="box-label">⚠️ Pegadinha: PC vs RI</span>
+      <strong>PC</strong> (Program Counter) = endereço da PRÓXIMA instrução (ainda não executada)<br>
+      <strong>RI</strong> (Registrador de Instrução) = instrução que está sendo executada AGORA<br>
+      São registradores diferentes! Muita prova troca os dois.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Operandos: O que são?</h3>
+    <div class="box box-conceito">
+      <span class="box-label">🔑 Definição de Operando</span>
+      <strong>Operando</strong> é um valor sobre o qual uma instrução opera. Pode ser: número, endereço de memória ou outro tipo de dado.
+    </div>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Exemplo Prático</span>
+      Na instrução de adição <code>ADD R1, R2, R3</code> (soma R2 + R3 e guarda em R1):<br>
+      • <strong>R2</strong> e <strong>R3</strong> = operandos de leitura (fontes)<br>
+      • <strong>R1</strong> = operando de escrita (destino)<br>
+      Quando você escreve <code>a = b + c</code> em Python, por baixo dos panos é exatamente isso!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Clock: Velocidade do Processador</h3>
+    <p>O relógio sincroniza cada operação. A cada "batida" do clock, uma etapa do ciclo de instrução avança.</p>
+    <table>
+      <tr><th>Frequência</th><th>Pulsos/segundo</th><th>Exemplo</th></tr>
+      <tr><td>1 MHz</td><td>1.000.000</td><td>Processadores dos anos 80</td></tr>
+      <tr><td>1 GHz</td><td>1.000.000.000</td><td>Celulares básicos</td></tr>
+      <tr><td>3-5 GHz</td><td>3-5 bilhões</td><td>Intel Core i5/i7/i9 atuais</td></tr>
+    </table>
+    <div class="box box-dica">
+      <span class="box-label">💡 Por que não aumentamos a frequência infinitamente?</span>
+      Dois motivos: 1) <strong>Atraso nos transistores</strong> (portas lógicas e flip-flops têm tempo mínimo de reação) e 2) <strong>Calor gerado</strong> — o chip teria que dissipar energia além do limite físico. Por isso vieram os <strong>múltiplos núcleos</strong>!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Processadores Modernos: Múltiplos Núcleos e Cache</h3>
+    <p>Processadores atuais incorporam vários componentes num único chip:</p>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>🔢 Múltiplos Núcleos</h4>
+        <p style="font-size:13px;">Um processador de 8 núcleos é como ter 8 processadores independentes no mesmo chip. Cada núcleo executa seu próprio programa simultaneamente. Ideal para multitarefa.</p>
+        <span class="tag tag-blue">Ex: i9-13900K tem 24 núcleos</span>
+      </div>
+      <div class="mini-card">
+        <h4>⚡ Memória Cache</h4>
+        <p style="font-size:13px;">Memória ultrarrápida dentro do processador. Guarda os dados mais acessados recentemente, evitando viagens demoradas à RAM. Organizada em níveis: L1 (mais rápida/menor) → L2 → L3 (mais lenta/maior).</p>
+        <span class="tag tag-green">L1 ≈ 1 ns | RAM ≈ 60 ns</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Processador</h4>
+    <ul class="check">
+      <li>Composto por: UC (coordena) + UAL (calcula) + Registradores (armazenam temporariamente)</li>
+      <li>PC = endereço da PRÓXIMA instrução | RI = instrução atual</li>
+      <li>Acumulador = registrador único em processadores simples</li>
+      <li>Banco de registradores = conjunto de registradores gerais</li>
+      <li>Clock maior = mais rápido, mas limitado por calor e atraso físico</li>
+      <li>Múltiplos núcleos = paralelismo real</li>
+      <li>Cache L1/L2/L3 = dados frequentes perto do processador</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Processador</h3>
+    <div class="quiz-q" id="pr1">
+      <div class="q-text">1. Qual registrador guarda o endereço da próxima instrução a ser executada?</div>
+      <div onclick="answer('pr1','a','b')" class="quiz-opt" data-opt="a">A) Registrador de Instrução (RI)</div>
+      <div onclick="answer('pr1','b','b')" class="quiz-opt" data-opt="b">B) Apontador de Instruções (PC)</div>
+      <div onclick="answer('pr1','c','b')" class="quiz-opt" data-opt="c">C) Acumulador (AC)</div>
+      <div onclick="answer('pr1','d','b')" class="quiz-opt" data-opt="d">D) Apontador de Pilha (SP)</div>
+      <div class="quiz-feedback ok" id="pr1-ok">✅ Exato! O PC (Program Counter) sempre aponta para a próxima instrução. Após buscar uma instrução, o PC é automaticamente incrementado para apontar para a instrução seguinte.</div>
+      <div class="quiz-feedback err" id="pr1-err">❌ Errado! O RI guarda a instrução ATUAL; o AC guarda resultados da UAL; o SP aponta para a pilha. O PC é o apontador da PRÓXIMA instrução.</div>
+    </div>
+    <div class="quiz-q" id="pr2">
+      <div class="q-text">2. Por que os processadores modernos utilizam múltiplos núcleos em vez de simplesmente aumentar a frequência do clock?</div>
+      <div onclick="answer('pr2','a','c')" class="quiz-opt" data-opt="a">A) Porque múltiplos núcleos consomem mais energia</div>
+      <div onclick="answer('pr2','b','c')" class="quiz-opt" data-opt="b">B) Porque os fabricantes querem vender mais produtos</div>
+      <div onclick="answer('pr2','c','c')" class="quiz-opt" data-opt="c">C) Porque os limites físicos de dissipação de calor e o atraso nos transistores impedem aumentar indefinidamente a frequência</div>
+      <div onclick="answer('pr2','d','c')" class="quiz-opt" data-opt="d">D) Porque a memória RAM não acompanha frequências altas</div>
+      <div class="quiz-feedback ok" id="pr2-ok">✅ Correto! Dois fatores físicos limitam a frequência: 1) o calor gerado (potência máxima dissipável) e 2) o atraso inerente dos componentes básicos (portas lógicas, flip-flops). Por isso adotou-se o paralelismo com múltiplos núcleos.</div>
+      <div class="quiz-feedback err" id="pr2-err">❌ Errado! A resposta é C. É uma questão física: calor e atraso de propagação nos transistores são limitantes fundamentais para aumentar o clock.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: MEMÓRIA ======= -->
+<div id="tab-memoria" class="tab-pane">
+  <h2>💾 Hierarquia e Tipos de Memória</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Unidade Básica</span>
+    A menor unidade manipulável individualmente na memória é o <strong>byte (8 bits)</strong>. Cada byte possui um endereço único. Toda leitura/escrita requer um endereço, fornecido pelo processador ou pela unidade de E/S.
+  </div>
+
+  <div class="card">
+    <h3>Tipos de Memória — Hierarquia Completa</h3>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;">
+        <!-- Pirâmide de memória -->
+        <polygon points="250,10 350,60 150,60" fill="#7c3aed" opacity=".9"/>
+        <text x="250" y="42" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">Registradores</text>
+
+        <rect x="170" y="68" width="160" height="34" rx="5" fill="#2563eb" opacity=".9"/>
+        <text x="250" y="82" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">Cache L1 / L2 / L3</text>
+        <text x="250" y="95" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#bfdbfe">dentro do processador</text>
+
+        <rect x="145" y="110" width="210" height="34" rx="5" fill="#0d9488" opacity=".85"/>
+        <text x="250" y="124" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">Memória Principal (RAM)</text>
+        <text x="250" y="137" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#99f6e4">volátil · alguns GiB</text>
+
+        <rect x="120" y="152" width="260" height="34" rx="5" fill="#d97706" opacity=".85"/>
+        <text x="250" y="166" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">Memória Secundária (SSD/HD)</text>
+        <text x="250" y="179" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#fde68a">não volátil · TiB</text>
+
+        <rect x="90" y="194" width="320" height="34" rx="5" fill="#6c757d" opacity=".75"/>
+        <text x="250" y="208" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">Memória Terciária (fita, DVD, pendrive)</text>
+        <text x="250" y="221" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#dee2e6">removível · archival</text>
+
+        <!-- Labels de velocidade/tamanho -->
+        <text x="20" y="100" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#dc2626" font-weight="700">↑ Mais rápida</text>
+        <text x="20" y="115" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#dc2626">↑ Menor</text>
+        <text x="20" y="130" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#dc2626">↑ Mais cara</text>
+
+        <text x="420" y="170" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#16a34a" font-weight="700">↓ Mais lenta</text>
+        <text x="420" y="185" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#16a34a">↓ Maior</text>
+        <text x="420" y="200" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#16a34a">↓ Mais barata</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>RAM vs ROM: A Diferença Fundamental</h3>
+    <table>
+      <tr><th>Característica</th><th>RAM (Primária)</th><th>ROM (Não-Volátil)</th></tr>
+      <tr><td>Volatilidade</td><td>⚡ Volátil (perde ao desligar)</td><td>🔒 Não-volátil (mantém)</td></tr>
+      <tr><td>O que guarda</td><td>Programas em execução, dados temporários</td><td>BIOS/UEFI, firmware de inicialização</td></tr>
+      <tr><td>Pode ser alterada?</td><td>Sim, constantemente</td><td>Raramente (atualização de firmware)</td></tr>
+      <tr><td>Analogia</td><td>Mesa de trabalho (bagunça ao terminar o dia)</td><td>Manual de instruções gravado (permanente)</td></tr>
+      <tr><td>Exemplo</td><td>DDR4, DDR5, LPDDR5</td><td>BIOS chip, firmware SSD</td></tr>
+    </table>
+
+    <div class="box box-pegadinha">
+      <span class="box-label">⚠️ Pegadinha: RAM = Random Access Memory</span>
+      "Random Access" não significa acesso aleatório no sentido de aleatório/sortido — significa que <strong>qualquer posição de memória pode ser acessada diretamente</strong> (em tempo constante), independente da posição física. Em oposição ao acesso sequencial (como fitas magnéticas).
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>BIOS e UEFI</h3>
+    <div class="box box-conceito">
+      <span class="box-label">🔑 BIOS = Basic Input/Output System</span>
+      Programa armazenado em memória não-volátil, responsável por:
+      <ul style="margin-top:8px;padding-left:20px;">
+        <li>Iniciar o funcionamento do computador ao ligar</li>
+        <li>Realizar testes iniciais de hardware (POST — Power-On Self Test)</li>
+        <li>Copiar o sistema operacional do disco para a RAM</li>
+      </ul>
+    </div>
+    <div class="box box-dica">
+      <span class="box-label">💡 BIOS vs UEFI</span>
+      <strong>BIOS</strong> = versão antiga, interface em texto, suporta discos até 2TB<br>
+      <strong>UEFI</strong> = versão moderna, interface gráfica, suporta discos maiores, boot seguro (Secure Boot), mais rápido na inicialização
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Memória Secundária: SSD vs HD</h3>
+    <table>
+      <tr><th>Característica</th><th>SSD (Estado Sólido)</th><th>HD (Disco Magnético)</th></tr>
+      <tr><td>Velocidade leitura</td><td>500 MB/s – 7000 MB/s</td><td>80 – 160 MB/s</td></tr>
+      <tr><td>Partes móveis</td><td>Nenhuma (silencioso)</td><td>Prato giratório + cabeça de leitura</td></tr>
+      <tr><td>Resistência a impacto</td><td>Alta</td><td>Baixa (risco de perda ao cair)</td></tr>
+      <tr><td>Custo por GB</td><td>Maior</td><td>Menor</td></tr>
+      <tr><td>Interfaces</td><td>SATA, PCIe/NVMe (M.2)</td><td>SATA, IDE (antigo)</td></tr>
+      <tr><td>Durabilidade escrita</td><td>Limitada por ciclos P/E</td><td>Maior para escrita contínua</td></tr>
+    </table>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Exemplo do dia a dia</span>
+      O <strong>SSD M.2 NVMe</strong> conectado via PCIe pode atingir 7000 MB/s — como o Kingston KC3000 mostrado no slide da aula. O <strong>SSD SATA</strong> convencional fica em torno de 500 MB/s. O <strong>HD magnético</strong> (HDD), em torno de 120 MB/s. Por isso seu PC "voou" quando você trocou o HD pelo SSD!
+    </div>
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Memória</h4>
+    <ul class="check">
+      <li>Byte = 8 bits = menor unidade endereçável individualmente</li>
+      <li>RAM = volátil (perde ao desligar) | ROM = não-volátil (mantém)</li>
+      <li>BIOS/UEFI = programa em ROM que inicializa o computador</li>
+      <li>Hierarquia: Reg → Cache → RAM → SSD/HD → Fita (velocidade ↓, tamanho ↑)</li>
+      <li>SSD M.2 NVMe (PCIe) >> SSD SATA >> HD magnético em velocidade</li>
+      <li>Memória secundária = armazenamento persistente (não perde ao desligar)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Memória</h3>
+    <div class="quiz-q" id="me1">
+      <div class="q-text">1. Qual é a menor unidade de informação que pode ser manipulada individualmente na memória principal?</div>
+      <div onclick="answer('me1','a','b')" class="quiz-opt" data-opt="a">A) Bit</div>
+      <div onclick="answer('me1','b','b')" class="quiz-opt" data-opt="b">B) Byte</div>
+      <div onclick="answer('me1','c','b')" class="quiz-opt" data-opt="c">C) Word (Palavra)</div>
+      <div onclick="answer('me1','d','b')" class="quiz-opt" data-opt="d">D) Nibble</div>
+      <div class="quiz-feedback ok" id="me1-ok">✅ Correto! O byte (8 bits) é a menor unidade endereçável na memória. Cada byte tem seu próprio endereço único. Bits individualmente não são endereçáveis na memória principal.</div>
+      <div class="quiz-feedback err" id="me1-err">❌ Errado! Embora o bit seja a menor unidade de informação, a menor unidade ENDEREÇÁVEL individualmente na memória é o BYTE (8 bits).</div>
+    </div>
+    <div class="quiz-q" id="me2">
+      <div class="q-text">2. A RAM é considerada memória volátil. O que isso significa?</div>
+      <div onclick="answer('me2','a','c')" class="quiz-opt" data-opt="a">A) Ela pode explodir se sobreaquecida</div>
+      <div onclick="answer('me2','b','c')" class="quiz-opt" data-opt="b">B) Ela é muito rápida</div>
+      <div onclick="answer('me2','c','c')" class="quiz-opt" data-opt="c">C) Seu conteúdo é perdido quando o computador é desligado</div>
+      <div onclick="answer('me2','d','c')" class="quiz-opt" data-opt="d">D) Ela muda de tamanho dinamicamente</div>
+      <div class="quiz-feedback ok" id="me2-ok">✅ Perfeito! Volátil = perde o conteúdo sem energia. É por isso que ao desligar o computador sem salvar, você perde o trabalho — ele estava na RAM (volátil), não no HD/SSD (não-volátil).</div>
+      <div class="quiz-feedback err" id="me2-err">❌ Errado! Volátil significa que o conteúdo é PERDIDO quando a energia é cortada. É a principal característica da RAM em contraposição ao SSD/HD.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: CICLO DE INSTRUÇÃO ======= -->
+<div id="tab-ciclo" class="tab-pane">
+  <h2>🔄 Ciclo de Instrução do Processador</h2>
+
+  <div class="box box-conceito">
+    <span class="box-label">🔑 Definição</span>
+    O <strong>ciclo de instrução</strong> é o processo contínuo que o processador repete enquanto o computador está ligado: buscar instrução → decodificar → executar → armazenar resultado → repetir.
+  </div>
+
+  <div class="box box-analogia">
+    <span class="box-label">👨‍🍳 Analogia: A Receita de Bolo</span>
+    O processador executa instruções como um chef lendo uma receita:<br>
+    <strong>1. Busca</strong> = olha o passo atual da receita<br>
+    <strong>2. Atualiza PC</strong> = marca que vai para o próximo passo<br>
+    <strong>3. Decodifica</strong> = entende o que precisa fazer ("bata 3 ovos")<br>
+    <strong>4. Busca operandos</strong> = pega os ovos da geladeira<br>
+    <strong>5. Executa</strong> = bate os ovos<br>
+    <strong>6. Armazena</strong> = coloca o resultado na tigela (memória/registrador)
+  </div>
+
+  <div class="card">
+    <h3>As 6 Etapas do Ciclo de Instrução</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Transfere instrução da memória para o RI</strong><br>
+          O processador lê a memória no endereço que o PC aponta e coloca a instrução no Registrador de Instrução (RI).
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Atualiza o PC (Program Counter)</strong><br>
+          O PC é incrementado automaticamente para apontar para a <em>próxima</em> instrução. Já se prepara para o próximo ciclo.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Decodifica a instrução</strong><br>
+          A UC interpreta os bits da instrução no RI e determina: que operação é essa? Quais registradores envolvem?
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Busca os operandos</strong><br>
+          Se a instrução precisar de dados da memória ou de outros registradores, eles são buscados agora.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <strong>Executa a instrução</strong><br>
+          A UAL realiza a operação: soma, subtração, comparação, etc.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <strong>Armazena os resultados</strong><br>
+          O resultado vai para o registrador destino e/ou para a memória. Volta para o passo 1 (ciclo infinito).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Pilha e Chamada de Procedimentos</h3>
+    <div class="box box-conceito">
+      <span class="box-label">🔑 O que é a Pilha (Stack)?</span>
+      Estrutura de dados na memória onde os elementos saem na <strong>ordem inversa em que entraram</strong>: o último a entrar é o primeiro a sair. Chamado de LIFO (Last In, First Out).
+    </div>
+
+    <div class="box box-analogia">
+      <span class="box-label">🥞 Analogia: Pilha de Pratos</span>
+      A pilha funciona exatamente como uma pilha de pratos: você sempre coloca e retira pelo topo. Se empilhar pratos A, B, C (nessa ordem), só consegue pegar C primeiro, depois B, depois A.<br>
+      <strong>Push (empilhar)</strong> = adicionar prato no topo = decrementa SP<br>
+      <strong>Pop (desempilhar)</strong> = retirar prato do topo = incrementa SP
+    </div>
+
+    <p>Quando o processador chama uma função/sub-rotina, ele precisa lembrar <strong>onde voltar</strong> após a função terminar. Esse endereço de retorno é salvo na pilha.</p>
+
+    <div class="box box-pegadinha">
+      <span class="box-label">⚠️ Pegadinha: Direção de Crescimento da Pilha</span>
+      A pilha cresce no sentido <strong>contrário</strong> aos endereços de memória — do endereço maior para o menor. Quando empilha (push), o SP é <strong>decrementado</strong> (SP --). Quando desempilha (pop), o SP é <strong>incrementado</strong> (SP ++). Isso é contraintuitivo e cai muito em prova!
+    </div>
+
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Exemplo: Funções em Python</span>
+      <code>
+        def somar(a, b):<br>
+        &nbsp;&nbsp;return a + b<br><br>
+        resultado = somar(2, 3)  # O endereço de retorno vai para a pilha<br>
+        print(resultado)          # Ao retornar de somar(), PC volta do topo da pilha
+      </code><br><br>
+      Por isso funções recursivas sem limite causam <strong>Stack Overflow</strong> — a pilha transborda!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Desvio Incondicional vs Condicional</h3>
+    <table>
+      <tr><th>Tipo</th><th>O que faz</th><th>Exemplo em código</th></tr>
+      <tr><td><strong>Desvio Incondicional</strong></td><td>Altera o PC para novo endereço <em>sempre</em></td><td><code>goto</code>, <code>jmp</code> (assembly)</td></tr>
+      <tr><td><strong>Desvio Condicional</strong></td><td>Altera PC apenas <em>se condição for verdadeira</em></td><td><code>if/else</code>, <code>jz</code>, <code>jne</code></td></tr>
+      <tr><td><strong>Chamada de Procedimento</strong></td><td>Salta para função E salva endereço de retorno na pilha</td><td><code>call</code> (assembly), chamada de função</td></tr>
+    </table>
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Ciclo de Instrução</h4>
+    <ul class="check">
+      <li>6 etapas: Busca → Atualiza PC → Decodifica → Busca Operandos → Executa → Armazena</li>
+      <li>Ciclo se repete infinitamente enquanto o computador estiver ligado</li>
+      <li>PC aponta próxima instrução; RI guarda instrução atual</li>
+      <li>Pilha: LIFO, cresce em direção a endereços menores</li>
+      <li>Push → SP decrementa ANTES de mover dados</li>
+      <li>Pop → SP incrementa APÓS mover dados</li>
+      <li>SP (Stack Pointer) aponta sempre para o topo atual da pilha</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Ciclo de Instrução</h3>
+    <div class="quiz-q" id="ci1">
+      <div class="q-text">1. Em qual ordem ocorre o ciclo de instrução?</div>
+      <div onclick="answer('ci1','a','b')" class="quiz-opt" data-opt="a">A) Executa → Busca → Decodifica → Armazena</div>
+      <div onclick="answer('ci1','b','b')" class="quiz-opt" data-opt="b">B) Busca → Decodifica → Busca Operandos → Executa → Armazena</div>
+      <div onclick="answer('ci1','c','b')" class="quiz-opt" data-opt="c">C) Decodifica → Busca → Executa → Armazena</div>
+      <div onclick="answer('ci1','d','b')" class="quiz-opt" data-opt="d">D) Busca → Executa → Armazena → Decodifica</div>
+      <div class="quiz-feedback ok" id="ci1-ok">✅ Correto! O ciclo correto é: Busca instrução na memória (RI) → Atualiza PC → Decodifica → Busca operandos → Executa → Armazena resultado → Volta ao início.</div>
+      <div class="quiz-feedback err" id="ci1-err">❌ Errado! A ordem correta começa com a BUSCA da instrução, depois DECODIFICAÇÃO para entender o que fazer, depois BUSCA DOS OPERANDOS, EXECUÇÃO e ARMAZENAMENTO.</div>
+    </div>
+    <div class="quiz-q" id="ci2">
+      <div class="q-text">2. Ao adicionar um elemento à pilha (push), o que acontece com o Stack Pointer (SP)?</div>
+      <div onclick="answer('ci2','a','c')" class="quiz-opt" data-opt="a">A) É incrementado após mover os dados</div>
+      <div onclick="answer('ci2','b','c')" class="quiz-opt" data-opt="b">B) Permanece inalterado</div>
+      <div onclick="answer('ci2','c','c')" class="quiz-opt" data-opt="c">C) É decrementado antes de mover os dados</div>
+      <div onclick="answer('ci2','d','c')" class="quiz-opt" data-opt="d">D) É zerado</div>
+      <div class="quiz-feedback ok" id="ci2-ok">✅ Correto! No push, o SP é decrementado ANTES dos dados serem colocados. Isso porque a pilha cresce em direção a endereços menores. No pop, o SP é incrementado APÓS os dados serem retirados.</div>
+      <div class="quiz-feedback err" id="ci2-err">❌ Errado! Em push: SP é DECREMENTADO ANTES de mover dados. Em pop: SP é INCREMENTADO APÓS mover dados. A pilha cresce de endereços maiores para menores.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: HARDWARE MODERNO ======= -->
+<div id="tab-hardware" class="tab-pane">
+  <h2>🔧 Hardware Moderno — Componentes do PC</h2>
+
+  <div class="card">
+    <h3>Os 6 Grandes Componentes do Computador Moderno</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">🔌</div>
+        <h4>1. Placa-Mãe (Motherboard)</h4>
+        <p style="font-size:13px;">É o <strong>sistema nervoso central</strong> — conecta e permite comunicação entre todos os componentes. Define compatibilidade: socket do processador, slots de RAM, interfaces de armazenamento.</p>
+        <ul style="font-size:12px;padding-left:18px;margin-top:8px;">
+          <li>AMD Ryzen → socket AM4 ou AM5</li>
+          <li>Intel → socket LGA1700</li>
+          <li>SSD M.2 precisa de slot PCIe</li>
+          <li>HD/SSD SATA precisa de porta SATA</li>
+        </ul>
+        <span class="tag tag-red">Incompatibilidade = não funciona!</span>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">⚙️</div>
+        <h4>2. Processador (CPU)</h4>
+        <p style="font-size:13px;">O "cérebro" — executa todos os programas. Contém UAL, UC, registradores, cache L1/L2/L3 e modernamente o controlador de memória e PCIe.</p>
+        <ul style="font-size:12px;padding-left:18px;margin-top:8px;">
+          <li>Intel Core i3/i5/i7/i9</li>
+          <li>AMD Ryzen 3/5/7/9</li>
+          <li>Apple M1/M2/M3 (ARM)</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">💾</div>
+        <h4>3. Memória Principal (RAM)</h4>
+        <p style="font-size:13px;">Armazena temporariamente o que está em uso. Volátil. Padrões atuais: DDR4 e DDR5. Quanto mais RAM, mais programas simultâneos sem lentidão.</p>
+        <ul style="font-size:12px;padding-left:18px;margin-top:8px;">
+          <li>DDR4: 3200–3600 MHz</li>
+          <li>DDR5: 4800–6000+ MHz</li>
+          <li>Dual channel dobra banda</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">⌨️🖥️</div>
+        <h4>4. Entradas e Saídas (E/S)</h4>
+        <p style="font-size:13px;">Periféricos que comunicam o computador com o mundo externo. Controlados hoje por chipsets e interfaces dentro do próprio processador.</p>
+        <ul style="font-size:12px;padding-left:18px;margin-top:8px;">
+          <li>Entrada: teclado, mouse, microfone, webcam</li>
+          <li>Saída: monitor, impressora, speakers</li>
+          <li>Misto: HD externo, pendrive</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">⚡</div>
+        <h4>5. Fonte de Alimentação (PSU)</h4>
+        <p style="font-size:13px;">Converte corrente <strong>alternada</strong> (da tomada, 110/220V) em corrente <strong>contínua</strong> com os voltages que os componentes precisam (+12V, +5V, +3.3V).</p>
+        <div class="box box-pegadinha" style="margin-top:8px;padding:10px;">
+          <span class="box-label" style="font-size:10px;">⚠️ Pega no prova</span>
+          Tomada = alternada. Componentes = contínua. A fonte FAZ essa conversão!
+        </div>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:28px;margin-bottom:8px;">🎮</div>
+        <h4>6. Placa de Vídeo (GPU)</h4>
+        <p style="font-size:13px;">Interface gráfica dedicada. Processa e renderiza imagens, vídeos e gráficos 3D com muito mais eficiência que a CPU. Possui sua própria memória (VRAM) e processadores especializados.</p>
+        <ul style="font-size:12px;padding-left:18px;margin-top:8px;">
+          <li>NVIDIA RTX / GTX</li>
+          <li>AMD Radeon RX</li>
+          <li>GPU integrada ao processador</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Compatibilidade da Placa-Mãe: O que mais cai em prova!</h3>
+    <table>
+      <tr><th>Componente</th><th>Interface/Socket</th><th>Observação</th></tr>
+      <tr><td>AMD Ryzen 5000</td><td>AM4</td><td>Compatível com B550, X570</td></tr>
+      <tr><td>AMD Ryzen 7000</td><td>AM5</td><td>Novo socket, DDR5</td></tr>
+      <tr><td>Intel 12ª/13ª geração</td><td>LGA1700</td><td>Compatible com B660, Z790</td></tr>
+      <tr><td>SSD SATA convencional</td><td>Porta SATA</td><td>Até 600 MB/s</td></tr>
+      <tr><td>SSD M.2 NVMe</td><td>Slot M.2 (PCIe)</td><td>Até 7000+ MB/s</td></tr>
+      <tr><td>RAM DDR4</td><td>Slot DDR4</td><td>Não encaixa em slot DDR5</td></tr>
+    </table>
+    <div class="box box-pegadinha">
+      <span class="box-label">⚠️ Regra de Ouro</span>
+      Um processador AMD não encaixa em socket Intel e vice-versa. RAM DDR4 não funciona em placa-mãe só com slots DDR5. Sempre verifique compatibilidade antes de montar!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Evolução do Chipset: Ponte Norte e Sul → PCH Moderno</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>🏛️ Placa Antiga (ex: Intel Core 2 Duo)</h4>
+        <p style="font-size:13px;"><strong>Ponte Norte</strong> → controlava memória RAM e placa de vídeo (Alta velocidade)<br><strong>Ponte Sul</strong> → controlava USB, SATA, PCI, áudio, rede (Baixa velocidade)<br>Comunicação: FSB (Front Side Bus)</p>
+      </div>
+      <div class="mini-card">
+        <h4>🚀 Placa Moderna (ex: Intel 12ª geração)</h4>
+        <p style="font-size:13px;"><strong>Controlador de memória</strong> → dentro do processador!<br><strong>Controlador PCIe</strong> → dentro do processador!<br><strong>PCH (Plataform Controller Hub)</strong> → equivalente à antiga Ponte Sul<br>Comunicação: DMI (Direct Media Interface)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-mini-resume">
+    <h4>📌 Mini-Resumo — Hardware Moderno</h4>
+    <ul class="check">
+      <li>6 componentes principais: Placa-mãe, CPU, RAM, E/S, Fonte, GPU</li>
+      <li>Placa-mãe define compatibilidade: socket (CPU), DDR (RAM), PCIe/SATA (armazenamento)</li>
+      <li>AMD usa AM4/AM5 | Intel usa LGA1700</li>
+      <li>Fonte converte corrente alternada (tomada) → corrente contínua (componentes)</li>
+      <li>Modernamente: controlador de memória e PCIe estão DENTRO do processador</li>
+      <li>PCH = herança da antiga Ponte Sul</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>❓ Questões de Fixação — Hardware</h3>
+    <div class="quiz-q" id="hw1">
+      <div class="q-text">1. Um cliente quer montar um PC com processador AMD Ryzen 7000 e SSD M.2 NVMe. Quais são os requisitos de compatibilidade da placa-mãe?</div>
+      <div onclick="answer('hw1','a','b')" class="quiz-opt" data-opt="a">A) Socket LGA1700 e porta SATA</div>
+      <div onclick="answer('hw1','b','b')" class="quiz-opt" data-opt="b">B) Socket AM5 e slot M.2 PCIe</div>
+      <div onclick="answer('hw1','c','b')" class="quiz-opt" data-opt="c">C) Socket AM4 e slot M.2 SATA</div>
+      <div onclick="answer('hw1','d','b')" class="quiz-opt" data-opt="d">D) Qualquer socket funciona com qualquer processador</div>
+      <div class="quiz-feedback ok" id="hw1-ok">✅ Correto! Ryzen 7000 usa socket AM5. SSD M.2 NVMe precisa de slot M.2 com interface PCIe. Incompatibilidade de socket = processador não encaixa fisicamente!</div>
+      <div class="quiz-feedback err" id="hw1-err">❌ Errado! LGA1700 é Intel, não AMD. Ryzen 7000 usa AM5. SSD NVMe (não SATA) precisa de slot M.2 PCIe para aproveitar toda a velocidade.</div>
+    </div>
+    <div class="quiz-q" id="hw2">
+      <div class="q-text">2. Qual é a função da fonte de alimentação em um computador?</div>
+      <div onclick="answer('hw2','a','c')" class="quiz-opt" data-opt="a">A) Armazenar energia para uso em caso de queda de luz</div>
+      <div onclick="answer('hw2','b','c')" class="quiz-opt" data-opt="b">B) Amplificar o sinal elétrico da tomada</div>
+      <div onclick="answer('hw2','c','c')" class="quiz-opt" data-opt="c">C) Converter corrente alternada da tomada em corrente contínua para os componentes</div>
+      <div onclick="answer('hw2','d','c')" class="quiz-opt" data-opt="d">D) Regular a temperatura dos componentes</div>
+      <div class="quiz-feedback ok" id="hw2-ok">✅ Perfeito! A fonte (PSU) converte a corrente alternada (AC) da tomada em corrente contínua (DC) nos voltages que os componentes precisam. Isso é essencial pois componentes eletrônicos funcionam com DC.</div>
+      <div class="quiz-feedback err" id="hw2-err">❌ Errado! Isso é papel do nobreak/UPS. A fonte CONVERTE AC (tomada) → DC (componentes). Não amplifica, não resfria.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: EXEMPLOS ======= -->
+<div id="tab-exemplos" class="tab-pane">
+  <h2>💡 Exemplos Reais do Dia a Dia</h2>
+
+  <div class="card">
+    <h3>🎯 Von Neumann no Mundo Real</h3>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Seu notebook rodando VS Code</span>
+      Quando você abre o VS Code para programar:<br>
+      1. O <strong>SSD</strong> (memória secundária) carrega o programa VS Code para a <strong>RAM</strong> (memória principal)<br>
+      2. O <strong>processador</strong> (UC + UAL) lê as instruções do VS Code na RAM e as executa<br>
+      3. Você digita código → <strong>teclado</strong> (entrada) → dados vão para a <strong>RAM</strong><br>
+      4. O VS Code processa → resultado aparece no <strong>monitor</strong> (saída)<br>
+      Isso é Von Neumann funcionando em tempo real!
+    </div>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Compilando um programa Python</span>
+      Você escreve <code>print("Olá, mundo!")</code> em Python. O que acontece:<br>
+      • Python é <strong>interpretado</strong> (não compilado como C) — o interpretador lê e executa linha por linha<br>
+      • Internamente, o interpretador Python já está compilado em C → linguagem de máquina<br>
+      • O processador executa as instruções binárias resultantes<br>
+      • A string "Olá, mundo!" vai para a RAM, depois a UAL monta a saída, depois vai ao monitor
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔀 Harvard no Mundo Real</h3>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Arduino — Harvard na prática</span>
+      Num Arduino Uno (ATmega328P — arquitetura Harvard):<br>
+      • <strong>Memória Flash (32KB)</strong> → onde fica seu programa (instruções) — não-volátil<br>
+      • <strong>SRAM (2KB)</strong> → onde ficam as variáveis durante execução — volátil<br>
+      • <strong>EEPROM (1KB)</strong> → armazenamento permanente de configurações<br>
+      O processador AVR acessa as duas memórias simultaneamente por barramentos diferentes → mais eficiente!
+    </div>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Processadores modernos (Harvard Modificado)</span>
+      Seu Intel Core i7 ou AMD Ryzen, por dentro, usa Harvard Modificado:<br>
+      • <strong>Cache L1 de dados (L1d)</strong> ↔ <strong>Cache L1 de instruções (L1i)</strong> → separados!<br>
+      • <strong>Cache L2 e L3</strong> → unificados (Von Neumann)<br>
+      O nível mais próximo do processador é Harvard; os externos são Von Neumann. O melhor dos dois mundos!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚌 Barramentos na Prática</h3>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 USB: Um barramento de E/S</span>
+      USB (Universal Serial Bus) é um padrão de barramento de E/S:<br>
+      • USB 2.0 → 480 Mb/s<br>
+      • USB 3.2 Gen 2 → 10 Gb/s<br>
+      • USB4 (Thunderbolt) → 40 Gb/s<br>
+      O controlador USB na placa-mãe (agora no chipset PCH) gerencia essa comunicação.
+    </div>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 PCIe: O barramento interno de alta velocidade</span>
+      PCI Express (PCIe) é o barramento que conecta sua GPU e SSD NVMe ao processador:<br>
+      • PCIe 3.0 x16 → ~16 GB/s<br>
+      • PCIe 4.0 x16 → ~32 GB/s<br>
+      • PCIe 5.0 x16 → ~64 GB/s<br>
+      Por isso o SSD M.2 NVMe PCIe 4.0 é tão mais rápido que o SATA!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Ciclo de Instrução: Visualizando em Python</h3>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 O que acontece ao rodar: a = 5 + 3</span>
+      <strong>1. Busca:</strong> PC aponta para a instrução "LOAD 5" → RI = "LOAD 5"<br>
+      <strong>2. Atualiza PC:</strong> PC++ (próxima instrução)<br>
+      <strong>3. Decodifica:</strong> UC entende: "carregar valor 5 no registrador R1"<br>
+      <strong>4. Executa:</strong> R1 ← 5<br>
+      <strong>5. Armazena:</strong> R1 tem o valor 5<br>
+      <br>
+      <strong>Próxima instrução: "LOAD 3"</strong> → R2 ← 3<br>
+      <strong>Próxima instrução: "ADD R1, R2"</strong> → UAL soma, R3 ← 8<br>
+      <strong>Próxima instrução: "STORE R3, [endereço de 'a']"</strong> → RAM[a] ← 8<br>
+      <br>
+      Tudo isso acontece em nanossegundos!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💾 Hierarquia de Memória: Impacto no Dia a Dia</h3>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Por que o PC lento ao ligar fica rápido depois?</span>
+      Ao ligar, os programas estão no <strong>HD/SSD</strong> (lento). Ao abrir, são carregados na <strong>RAM</strong> (mais rápido). Com o uso, os dados mais acessados vão para o <strong>Cache</strong> (muito rápido). Por isso, a segunda vez que você abre o Chrome é mais rápida que a primeira!
+    </div>
+    <div class="box box-exemplo">
+      <span class="box-label">💡 Travar ao editar vídeo sem RAM suficiente</span>
+      Editando vídeo 4K com apenas 8GB de RAM: o SO começa a usar o HD/SSD como "RAM extra" (swap/memória virtual). Resultado: o sistema trava, pois HD é 100x mais lento que RAM. Com 32GB de RAM, tudo fica na memória rápida → fluido!
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: RESUMO ======= -->
+<div id="tab-resumo" class="tab-pane">
+  <h2>📋 Resumo Completo para Prova</h2>
+
+  <div class="card">
+    <h3>🗺️ Mapa Mental — Tudo em um lugar</h3>
+    <table>
+      <tr><th>Tema</th><th>O que saber</th><th>Pegadinha</th></tr>
+      <tr>
+        <td><strong>Von Neumann</strong></td>
+        <td>5 unidades; dados+instruções mesma memória; entrada/saída sempre passam pela memória</td>
+        <td>Entrada nunca vai direto para UC!</td>
+      </tr>
+      <tr>
+        <td><strong>Harvard</strong></td>
+        <td>Memórias separadas (instrução vs dados); barramentos independentes; mais rápida</td>
+        <td>PCs modernos usam "Harvard Modificado" internamente (caches L1)</td>
+      </tr>
+      <tr>
+        <td><strong>Barramento</strong></td>
+        <td>Endereço (unidirecional), Dados (bidirecional), Controle (leitura/escrita/arbitragem)</td>
+        <td>Endereço = unidirecional; Dados = bidirecional!</td>
+      </tr>
+      <tr>
+        <td><strong>Processador</strong></td>
+        <td>UC + UAL + Registradores; PC = próxima instrução; RI = instrução atual; clock = velocidade</td>
+        <td>PC ≠ RI! PC = próxima; RI = atual</td>
+      </tr>
+      <tr>
+        <td><strong>Memória</strong></td>
+        <td>Byte = menor unidade; RAM = volátil; ROM = não-volátil; BIOS armazenada em ROM</td>
+        <td>RAM = volátil = perde ao desligar</td>
+      </tr>
+      <tr>
+        <td><strong>Ciclo de Instrução</strong></td>
+        <td>Busca → Decodifica → Busca Operandos → Executa → Armazena → Repete</td>
+        <td>PC é atualizado ANTES da decodificação!</td>
+      </tr>
+      <tr>
+        <td><strong>Pilha</strong></td>
+        <td>LIFO; cresce para endereços menores; push = SP--; pop = SP++</td>
+        <td>Push decrementa SP (contraintuitivo!)</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware Moderno</strong></td>
+        <td>6 componentes; socket define compatibilidade; ponte norte → dentro do processador hoje</td>
+        <td>AMD = AM4/AM5 ≠ Intel LGA1700</td>
+      </tr>
+      <tr>
+        <td><strong>Fonte</strong></td>
+        <td>Converte AC (tomada) → DC (componentes)</td>
+        <td>Não é nobreak! Não armazena energia</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🏆 Top 10 Conceitos Mais Cobrados em Prova</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><strong>Von Neumann x Harvard</strong> — dados e instruções na mesma memória vs. separadas</div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>PC (Program Counter)</strong> — guarda endereço da PRÓXIMA instrução (não da atual!)</div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>RAM = volátil</strong> — perde ao desligar; ROM = não-volátil</div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Barramento de dados = bidirecional</strong>; barramento de endereços = unidirecional</div></div>
+      <div class="step"><div class="step-num">5</div><div><strong>Ciclo de instrução</strong> — sequência completa: Busca → Decode → Operandos → Executa → Armazena</div></div>
+      <div class="step"><div class="step-num">6</div><div><strong>Compilador</strong> — traduz linguagem de alto nível para linguagem de máquina (binário)</div></div>
+      <div class="step"><div class="step-num">7</div><div><strong>Byte = 8 bits</strong> — menor unidade endereçável na memória</div></div>
+      <div class="step"><div class="step-num">8</div><div><strong>Pilha (LIFO)</strong> — push decrementa SP antes; pop incrementa SP depois</div></div>
+      <div class="step"><div class="step-num">9</div><div><strong>BIOS/UEFI</strong> — programa em ROM que inicializa o computador</div></div>
+      <div class="step"><div class="step-num">10</div><div><strong>Fonte</strong> — converte corrente alternada (tomada) em contínua (componentes)</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>✅ Nunca Confunda</h3>
+      <ul class="warn">
+        <li><strong>PC ≠ RI:</strong> PC = próxima; RI = atual</li>
+        <li><strong>RAM ≠ armazenamento:</strong> RAM é temporária; HD/SSD é permanente</li>
+        <li><strong>Entrada ≠ vai direto à UC:</strong> sempre passa pela memória</li>
+        <li><strong>Compilador ≠ interpretador:</strong> compilador converte todo o programa; interpretador executa linha a linha</li>
+        <li><strong>UAL ≠ UC:</strong> UAL calcula; UC coordena</li>
+        <li><strong>Von Neumann ≠ Harvard:</strong> uma memória vs. duas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎯 Estratégia de Prova</h3>
+      <ul class="check">
+        <li>Se a questão falar em "mesma memória" → Von Neumann</li>
+        <li>Se falar em "memórias separadas" → Harvard</li>
+        <li>Se perguntar "próxima instrução" → PC (Program Counter)</li>
+        <li>Se perguntar "instrução atual" → RI (Registrador de Instrução)</li>
+        <li>Se perguntar sobre direção do barramento → dados=bidirecional; endereço=unidirecional</li>
+        <li>Se perguntar RAM ou armazenamento → RAM=volátil; HD/SSD=não-volátil</li>
+        <li>Se perguntar sobre pilha/push → SP decrementa ANTES</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABA: QUIZ COMPLETO ======= -->
+<div id="tab-quiz" class="tab-pane">
+  <h2>🎯 Quiz Completo — Simulado de Prova</h2>
+
+  <div id="quiz-progress" class="card" style="margin-bottom:20px;">
+    <div class="progress-info">
+      <span>Progresso</span>
+      <span id="progress-text">0 / 15 respondidas</span>
+    </div>
+    <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+    <div id="score-display" style="font-size:14px;color:var(--text-muted);">Responda todas as questões para ver sua pontuação final!</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-q" id="q1">
+    <div style="margin-bottom:6px;"><span class="tag tag-blue">Von Neumann</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">1. No modelo original de Von Neumann, qual das afirmações abaixo está INCORRETA?</div>
+    <div onclick="answerQ('q1','a','d')" class="quiz-opt" data-opt="a">A) A UAL realiza operações aritméticas e lógicas</div>
+    <div onclick="answerQ('q1','b','d')" class="quiz-opt" data-opt="b">B) A Unidade de Controle sequencia as operações</div>
+    <div onclick="answerQ('q1','c','d')" class="quiz-opt" data-opt="c">C) Dados e instruções são armazenados na mesma memória</div>
+    <div onclick="answerQ('q1','d','d')" class="quiz-opt" data-opt="d">D) A entrada pode transferir dados diretamente para a Unidade de Controle</div>
+    <div class="quiz-feedback ok" id="q1-ok">✅ Correto! A afirmação D está ERRADA porque toda entrada deve ir para a <strong>Memória</strong>, nunca diretamente para a Unidade de Controle — isso é regra fundamental do modelo.</div>
+    <div class="quiz-feedback err" id="q1-err">❌ Errado! A alternativa INCORRETA é D. A entrada NUNCA vai direto para a Unidade de Controle — deve passar obrigatoriamente pela Memória.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-q" id="q2">
+    <div style="margin-bottom:6px;"><span class="tag tag-green">Harvard</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">2. A arquitetura Harvard difere da Von Neumann principalmente porque:</div>
+    <div onclick="answerQ('q2','a','b')" class="quiz-opt" data-opt="a">A) Não possui Unidade de Controle</div>
+    <div onclick="answerQ('q2','b','b')" class="quiz-opt" data-opt="b">B) Usa memórias fisicamente separadas para dados e instruções, com barramentos independentes</div>
+    <div onclick="answerQ('q2','c','b')" class="quiz-opt" data-opt="c">C) Opera exclusivamente com números decimais</div>
+    <div onclick="answerQ('q2','d','b')" class="quiz-opt" data-opt="d">D) Não utiliza barramento de dados</div>
+    <div class="quiz-feedback ok" id="q2-ok">✅ Perfeito! Harvard separa fisicamente as memórias de dados e instruções, eliminando o gargalo do barramento compartilhado do modelo Von Neumann.</div>
+    <div class="quiz-feedback err" id="q2-err">❌ Errado! Harvard tem UC, usa binário, usa barramentos — a diferença é as memórias separadas com barramentos independentes.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-q" id="q3">
+    <div style="margin-bottom:6px;"><span class="tag tag-blue">Barramento</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">3. Qual barramento é BIDIRECIONAL no modelo de barramento de sistema?</div>
+    <div onclick="answerQ('q3','a','b')" class="quiz-opt" data-opt="a">A) Barramento de Endereço</div>
+    <div onclick="answerQ('q3','b','b')" class="quiz-opt" data-opt="b">B) Barramento de Dados</div>
+    <div onclick="answerQ('q3','c','b')" class="quiz-opt" data-opt="c">C) Barramento de Controle</div>
+    <div onclick="answerQ('q3','d','b')" class="quiz-opt" data-opt="d">D) Barramento USB</div>
+    <div class="quiz-feedback ok" id="q3-ok">✅ Correto! O barramento de dados é bidirecional porque transporta dados em ambas as direções (leitura e escrita na memória). O de endereço é unidirecional.</div>
+    <div class="quiz-feedback err" id="q3-err">❌ Errado! O barramento de DADOS é bidirecional (ida e volta). O de endereços é unidirecional (só indica localização, não transporta dados de volta).</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-q" id="q4">
+    <div style="margin-bottom:6px;"><span class="tag tag-purple">Processador</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">4. Qual registrador especial armazena o endereço da PRÓXIMA instrução a ser executada?</div>
+    <div onclick="answerQ('q4','a','c')" class="quiz-opt" data-opt="a">A) Registrador de Instrução (RI)</div>
+    <div onclick="answerQ('q4','b','c')" class="quiz-opt" data-opt="b">B) Acumulador (AC)</div>
+    <div onclick="answerQ('q4','c','c')" class="quiz-opt" data-opt="c">C) Apontador de Instruções (PC — Program Counter)</div>
+    <div onclick="answerQ('q4','d','c')" class="quiz-opt" data-opt="d">D) Apontador de Pilha (SP)</div>
+    <div class="quiz-feedback ok" id="q4-ok">✅ Correto! PC = Program Counter = apontador de instruções. Ele sempre aponta para a próxima instrução que será buscada na memória.</div>
+    <div class="quiz-feedback err" id="q4-err">❌ Errado! RI guarda a instrução ATUAL; AC guarda resultado da UAL; SP aponta para a pilha. O PC guarda o endereço da PRÓXIMA instrução.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-q" id="q5">
+    <div style="margin-bottom:6px;"><span class="tag tag-green">Memória</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">5. A memória RAM é classificada como volátil. O que isso significa na prática?</div>
+    <div onclick="answerQ('q5','a','c')" class="quiz-opt" data-opt="a">A) Ela está sujeita a picos de tensão elétrica</div>
+    <div onclick="answerQ('q5','b','c')" class="quiz-opt" data-opt="b">B) Ela muda de capacidade conforme o uso</div>
+    <div onclick="answerQ('q5','c','c')" class="quiz-opt" data-opt="c">C) Seu conteúdo é perdido quando o computador é desligado</div>
+    <div onclick="answerQ('q5','d','c')" class="quiz-opt" data-opt="d">D) Ela só funciona com fontes de alta potência</div>
+    <div class="quiz-feedback ok" id="q5-ok">✅ Correto! Volátil = depende de energia elétrica para manter o conteúdo. Sem energia, tudo é perdido. Por isso sempre salve seu trabalho no HD/SSD antes de desligar!</div>
+    <div class="quiz-feedback err" id="q5-err">❌ Errado! Volátil = conteúdo é APAGADO sem energia. É por isso que ao reiniciar o PC, a RAM fica "vazia" e os programas precisam ser recarregados do disco.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-q" id="q6">
+    <div style="margin-bottom:6px;"><span class="tag tag-blue">Ciclo de Instrução</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">6. Qual é a sequência CORRETA do ciclo de instrução?</div>
+    <div onclick="answerQ('q6','a','c')" class="quiz-opt" data-opt="a">A) Decodifica → Busca → Executa → Armazena</div>
+    <div onclick="answerQ('q6','b','c')" class="quiz-opt" data-opt="b">B) Executa → Busca → Decodifica → Armazena</div>
+    <div onclick="answerQ('q6','c','c')" class="quiz-opt" data-opt="c">C) Busca → Decodifica → Busca Operandos → Executa → Armazena</div>
+    <div onclick="answerQ('q6','d','c')" class="quiz-opt" data-opt="d">D) Busca → Executa → Decodifica → Armazena</div>
+    <div class="quiz-feedback ok" id="q6-ok">✅ Correto! A sequência completa: (1) Busca instrução na memória → RI; (2) Atualiza PC; (3) Decodifica a instrução; (4) Busca operandos; (5) Executa; (6) Armazena resultados. Ciclo se repete.</div>
+    <div class="quiz-feedback err" id="q6-err">❌ Errado! Sempre começa com BUSCA da instrução na memória. Só depois de ter a instrução em mãos é que se pode DECODIFICÁ-LA para então executá-la.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-q" id="q7">
+    <div style="margin-bottom:6px;"><span class="tag tag-red">Pilha</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">7. Sobre a pilha (stack) de memória, qual afirmativa está CORRETA?</div>
+    <div onclick="answerQ('q7','a','c')" class="quiz-opt" data-opt="a">A) O Stack Pointer é incrementado ao adicionar (push) um elemento</div>
+    <div onclick="answerQ('q7','b','c')" class="quiz-opt" data-opt="b">B) A pilha segue o princípio FIFO (First In, First Out)</div>
+    <div onclick="answerQ('q7','c','c')" class="quiz-opt" data-opt="c">C) A pilha cresce em direção a endereços de memória menores e segue o princípio LIFO</div>
+    <div onclick="answerQ('q7','d','c')" class="quiz-opt" data-opt="d">D) O Stack Pointer aponta sempre para o último elemento inserido menos recentemente</div>
+    <div class="quiz-feedback ok" id="q7-ok">✅ Excelente! A pilha é LIFO (Last In, First Out) e cresce em direção a endereços MENORES. Push DECREMENTA o SP (antes de mover dados); Pop INCREMENTA o SP (após mover dados).</div>
+    <div class="quiz-feedback err" id="q7-err">❌ Errado! Push DECREMENTA SP (não incrementa). A pilha é LIFO (não FIFO). Cresce para endereços menores. O SP aponta sempre para o elemento no topo (o mais recente).</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-q" id="q8">
+    <div style="margin-bottom:6px;"><span class="tag tag-orange">Hardware</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">8. Um cliente comprou um processador AMD Ryzen 7 7700X. Qual socket de placa-mãe ele precisa?</div>
+    <div onclick="answerQ('q8','a','c')" class="quiz-opt" data-opt="a">A) LGA1700</div>
+    <div onclick="answerQ('q8','b','c')" class="quiz-opt" data-opt="b">B) AM4</div>
+    <div onclick="answerQ('q8','c','c')" class="quiz-opt" data-opt="c">C) AM5</div>
+    <div onclick="answerQ('q8','d','c')" class="quiz-opt" data-opt="d">D) TR4</div>
+    <div class="quiz-feedback ok" id="q8-ok">✅ Correto! Ryzen 7000 (como o 7700X) usa socket AM5. AM4 é para Ryzen 5000 e anteriores. LGA1700 é Intel. TR4 é para Threadripper.</div>
+    <div class="quiz-feedback err" id="q8-err">❌ Errado! LGA1700 = Intel. AM4 = Ryzen 3000/5000. TR4 = Threadripper. Ryzen 7000 = AM5. Sempre consulte o socket antes de comprar a placa-mãe!</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="quiz-q" id="q9">
+    <div style="margin-bottom:6px;"><span class="tag tag-blue">Barramento</span><span class="tag tag-red">Pegadinha</span></div>
+    <div class="q-text">9. O que é "arbitragem do barramento" e por que é necessária?</div>
+    <div onclick="answerQ('q9','a','b')" class="quiz-opt" data-opt="a">A) É a compressão de dados para economizar largura de banda</div>
+    <div onclick="answerQ('q9','b','b')" class="quiz-opt" data-opt="b">B) É o mecanismo que determina qual componente pode usar o barramento em determinado instante, evitando colisão de dados</div>
+    <div onclick="answerQ('q9','c','b')" class="quiz-opt" data-opt="c">C) É a técnica de aumentar a frequência do barramento</div>
+    <div onclick="answerQ('q9','d','b')" class="quiz-opt" data-opt="d">D) É a divisão do barramento em múltiplas faixas</div>
+    <div class="quiz-feedback ok" id="q9-ok">✅ Perfeito! Arbitragem é o "árbitro" que decide quem usa o barramento. Sem ela, processador e E/S poderiam tentar usar ao mesmo tempo → dados corrompidos.</div>
+    <div class="quiz-feedback err" id="q9-err">❌ Errado! Arbitragem = controle de acesso. Como o barramento é compartilhado, precisa de um mecanismo para evitar que dois componentes tentem usá-lo simultaneamente.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="quiz-q" id="q10">
+    <div style="margin-bottom:6px;"><span class="tag tag-green">Memória</span><span class="tag tag-red">Pegadinha</span></div>
+    <div class="q-text">10. A BIOS é armazenada em que tipo de memória e qual é sua principal função?</div>
+    <div onclick="answerQ('q10','a','b')" class="quiz-opt" data-opt="a">A) RAM; executar o sistema operacional</div>
+    <div onclick="answerQ('q10','b','b')" class="quiz-opt" data-opt="b">B) ROM (memória não-volátil); inicializar o computador, realizar testes de hardware (POST) e carregar o SO</div>
+    <div onclick="answerQ('q10','c','b')" class="quiz-opt" data-opt="c">C) SSD; armazenar os arquivos do sistema operacional</div>
+    <div onclick="answerQ('q10','d','b')" class="quiz-opt" data-opt="d">D) Cache L1; acelerar a inicialização</div>
+    <div class="quiz-feedback ok" id="q10-ok">✅ Correto! A BIOS fica em ROM (não-volátil), por isso permanece mesmo sem energia. Sua função é inicializar o hardware, fazer o POST e localizar/carregar o sistema operacional da memória secundária para a RAM.</div>
+    <div class="quiz-feedback err" id="q10-err">❌ Errado! RAM = volátil (BIOS não pode ficar aqui). SSD = armazenamento do SO, não da BIOS. Cache = dentro do processador. BIOS = ROM = não-volátil.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="quiz-q" id="q11">
+    <div style="margin-bottom:6px;"><span class="tag tag-orange">Fonte</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">11. A fonte de alimentação de um computador converte:</div>
+    <div onclick="answerQ('q11','a','b')" class="quiz-opt" data-opt="a">A) Corrente contínua em corrente alternada</div>
+    <div onclick="answerQ('q11','b','b')" class="quiz-opt" data-opt="b">B) Corrente alternada (tomada) em corrente contínua (para os componentes)</div>
+    <div onclick="answerQ('q11','c','b')" class="quiz-opt" data-opt="c">C) Alta tensão em baixa tensão sem mudar o tipo de corrente</div>
+    <div onclick="answerQ('q11','d','b')" class="quiz-opt" data-opt="d">D) Energia elétrica em energia mecânica</div>
+    <div class="quiz-feedback ok" id="q11-ok">✅ Correto! Tomada fornece AC (Alternating Current). Componentes eletrônicos precisam de DC (Direct Current). A PSU (Power Supply Unit) faz essa conversão de AC → DC.</div>
+    <div class="quiz-feedback err" id="q11-err">❌ Errado! A fonte vai de AC → DC (não o contrário). Isso é conversão de tipo de corrente, não apenas de tensão.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="quiz-q" id="q12">
+    <div style="margin-bottom:6px;"><span class="tag tag-purple">Processador</span><span class="tag tag-red">Pegadinha</span></div>
+    <div class="q-text">12. Por que processadores modernos adotam múltiplos núcleos em vez de simplesmente aumentar o clock?</div>
+    <div onclick="answerQ('q12','a','d')" class="quiz-opt" data-opt="a">A) Porque CPUs com muitos núcleos são mais baratas de fabricar</div>
+    <div onclick="answerQ('q12','b','d')" class="quiz-opt" data-opt="b">B) Porque o SO não consegue aproveitar frequências acima de 4 GHz</div>
+    <div onclick="answerQ('q12','c','d')" class="quiz-opt" data-opt="c">C) Porque múltiplos núcleos permitem maior compatibilidade com placa-mãe</div>
+    <div onclick="answerQ('q12','d','d')" class="quiz-opt" data-opt="d">D) Porque o calor gerado e o atraso nos componentes básicos (portas lógicas, flip-flops) limitam a frequência máxima</div>
+    <div class="quiz-feedback ok" id="q12-ok">✅ Correto! Há dois limites físicos: a potência máxima que pode ser dissipada pelo encapsulamento do chip (calor) e o atraso inerente dos componentes (portas lógicas e flip-flops). Por isso vieram os múltiplos núcleos.</div>
+    <div class="quiz-feedback err" id="q12-err">❌ Errado! Múltiplos núcleos são mais caros, não mais baratos. O SO suporta frequências altas. O motivo real são as limitações físicas: calor e atraso elétrico nos transistores.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="quiz-q" id="q13">
+    <div style="margin-bottom:6px;"><span class="tag tag-blue">Compilador</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">13. Qual é a função do compilador no processo de execução de um programa?</div>
+    <div onclick="answerQ('q13','a','b')" class="quiz-opt" data-opt="a">A) Executar as instruções do programa diretamente</div>
+    <div onclick="answerQ('q13','b','b')" class="quiz-opt" data-opt="b">B) Traduzir o programa de linguagem de alto nível (C, Python, Java) para linguagem de máquina (binário)</div>
+    <div onclick="answerQ('q13','c','b')" class="quiz-opt" data-opt="c">C) Armazenar o programa na memória secundária</div>
+    <div onclick="answerQ('q13','d','b')" class="quiz-opt" data-opt="d">D) Gerenciar o acesso à memória RAM durante a execução</div>
+    <div class="quiz-feedback ok" id="q13-ok">✅ Correto! O compilador é o "tradutor" que converte código legível para humanos (Python, C) em código binário (linguagem de máquina) que o processador entende e executa diretamente.</div>
+    <div class="quiz-feedback err" id="q13-err">❌ Errado! O compilador não executa, não armazena no SSD e não gerencia RAM. Ele apenas TRADUZ: linguagem de alto nível → linguagem de máquina (binário).</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="quiz-q" id="q14">
+    <div style="margin-bottom:6px;"><span class="tag tag-green">Hardware</span><span class="tag tag-blue">Discursiva Objetiva</span></div>
+    <div class="q-text">14. O que é um "operando" em linguagem de máquina?</div>
+    <div onclick="answerQ('q14','a','b')" class="quiz-opt" data-opt="a">A) Um tipo especial de processador para operações paralelas</div>
+    <div onclick="answerQ('q14','b','b')" class="quiz-opt" data-opt="b">B) Um valor sobre o qual uma instrução opera, podendo ser número, endereço de memória ou dado de um registrador</div>
+    <div onclick="answerQ('q14','c','b')" class="quiz-opt" data-opt="c">C) O código binário que identifica o tipo da instrução</div>
+    <div onclick="answerQ('q14','d','b')" class="quiz-opt" data-opt="d">D) Uma unidade de medida de velocidade do processador</div>
+    <div class="quiz-feedback ok" id="q14-ok">✅ Correto! Operando é "sobre o que" a instrução opera. Em ADD R1, R2, R3 — R2 e R3 são operandos de leitura (fontes); R1 é operando de escrita (destino). Uma instrução pode ter múltiplos operandos.</div>
+    <div class="quiz-feedback err" id="q14-err">❌ Errado! Operando é o valor que a instrução processa. Em "some 5 + 3", os operandos são 5 e 3. O tipo da instrução (o "some") é chamado de opcode (código de operação).</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="quiz-q" id="q15">
+    <div style="margin-bottom:6px;"><span class="tag tag-red">Hardware Moderno</span><span class="tag tag-purple">Objetiva</span></div>
+    <div class="q-text">15. Em processadores modernos, o que aconteceu com a antiga "Ponte Norte" (Northbridge)?</div>
+    <div onclick="answerQ('q15','a','c')" class="quiz-opt" data-opt="a">A) Foi eliminada e suas funções foram assumidas pela Ponte Sul</div>
+    <div onclick="answerQ('q15','b','c')" class="quiz-opt" data-opt="b">B) Continua como chip separado, mas com maior velocidade</div>
+    <div onclick="answerQ('q15','c','c')" class="quiz-opt" data-opt="c">C) Foi incorporada dentro do próprio chip do processador</div>
+    <div onclick="answerQ('q15','d','c')" class="quiz-opt" data-opt="d">D) Foi substituída pelo BIOS/UEFI</div>
+    <div class="quiz-feedback ok" id="q15-ok">✅ Correto! Os controladores de memória RAM e PCIe (alta velocidade) que antes eram da Ponte Norte foram incorporados dentro do chip do processador. A Ponte Sul evoluiu para o PCH (Platform Controller Hub).</div>
+    <div class="quiz-feedback err" id="q15-err">❌ Errado! A Ponte Norte foi INTEGRADA ao processador (não à Ponte Sul, não mantida separada, não virou BIOS). O controlador de memória e PCIe agora vivem dentro da CPU.</div>
+  </div>
+
+  <div id="final-score" class="card" style="display:none;text-align:center;padding:32px;">
+    <div style="font-size:48px;margin-bottom:12px;" id="score-emoji">🎯</div>
+    <h3 id="score-title">Resultado Final</h3>
+    <div style="font-size:36px;font-weight:800;color:var(--blue);margin:12px 0;" id="score-number">0/15</div>
+    <p id="score-message" style="color:var(--text-muted);margin-bottom:20px;"></p>
+    <button class="btn btn-blue" onclick="resetQuiz()">🔄 Refazer Quiz</button>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Simple quiz for Von Neumann, Harvard, Barramento, Processor, Memoria, Ciclo, Hardware tabs
+  function answer(qid, chosen, correct) {
+    const q = document.getElementById(qid);
+    if (q.dataset.answered) return;
+    q.dataset.answered = '1';
+    q.querySelectorAll('.quiz-opt').forEach(opt => {
+      opt.style.pointerEvents = 'none';
+      if (opt.dataset.opt === correct) opt.classList.add('correct');
+      else if (opt.dataset.opt === chosen && chosen !== correct) opt.classList.add('wrong');
+    });
+    const ok = document.getElementById(qid + '-ok');
+    const err = document.getElementById(qid + '-err');
+    if (chosen === correct) { ok.classList.add('show'); }
+    else { err.classList.add('show'); }
+  }
+
+  // Full Quiz logic
+  let quizAnswers = {};
+  let totalQuestions = 15;
+
+  function answerQ(qid, chosen, correct) {
+    const q = document.getElementById(qid);
+    if (quizAnswers[qid]) return;
+    quizAnswers[qid] = chosen === correct ? 1 : 0;
+
+    q.querySelectorAll('.quiz-opt').forEach(opt => {
+      opt.style.pointerEvents = 'none';
+      if (opt.dataset.opt === correct) opt.classList.add('correct');
+      else if (opt.dataset.opt === chosen && chosen !== correct) opt.classList.add('wrong');
+    });
+    const ok = document.getElementById(qid + '-ok');
+    const err = document.getElementById(qid + '-err');
+    if (chosen === correct) { ok.classList.add('show'); }
+    else { err.classList.add('show'); }
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = Object.keys(quizAnswers).length;
+    const correct = Object.values(quizAnswers).reduce((a, b) => a + b, 0);
+    const pct = (answered / totalQuestions) * 100;
+
+    document.getElementById('progress-text').textContent = `${answered} / ${totalQuestions} respondidas`;
+    document.getElementById('score-fill').style.width = pct + '%';
+
+    if (answered === totalQuestions) {
+      showFinalScore(correct);
+    } else {
+      document.getElementById('score-display').textContent = `${correct} corretas até agora`;
+    }
+  }
+
+  function showFinalScore(correct) {
+    const fs = document.getElementById('final-score');
+    fs.style.display = 'block';
+    fs.scrollIntoView({behavior:'smooth'});
+
+    const pct = (correct / totalQuestions) * 100;
+    document.getElementById('score-number').textContent = correct + '/' + totalQuestions;
+    
+    let emoji, title, msg;
+    if (pct >= 90) { emoji='🏆'; title='Excelente! Você dominou o conteúdo!'; msg='Você está bem preparado para a prova. Continue assim!' }
+    else if (pct >= 70) { emoji='😊'; title='Muito bem! Bom domínio do conteúdo.'; msg='Revise as questões que errou e você vai arrasar!' }
+    else if (pct >= 50) { emoji='📚'; title='Está no caminho certo!'; msg='Recomendo rever as abas de Teoria e os Mini-Resumos.' }
+    else { emoji='💪'; title='Continue estudando!'; msg='Não desanime! Revise cada aba com atenção aos conceitos-chave e pegadinhas.' }
+    
+    document.getElementById('score-emoji').textContent = emoji;
+    document.getElementById('score-title').textContent = title;
+    document.getElementById('score-message').textContent = `${correct} de ${totalQuestions} corretas (${Math.round(pct)}%) — ${msg}`;
+  }
+
+  function resetQuiz() {
+    quizAnswers = {};
+    document.querySelectorAll('#tab-quiz .quiz-opt').forEach(opt => {
+      opt.classList.remove('correct','wrong');
+      opt.style.pointerEvents = '';
+    });
+    document.querySelectorAll('#tab-quiz .quiz-feedback').forEach(fb => fb.classList.remove('show'));
+    document.getElementById('final-score').style.display = 'none';
+    document.getElementById('progress-text').textContent = '0 / 15 respondidas';
+    document.getElementById('score-fill').style.width = '0%';
+    document.getElementById('score-display').textContent = 'Responda todas as questões para ver sua pontuação final!';
+    window.scrollTo({top: 0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>

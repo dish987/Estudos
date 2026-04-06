@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lógica Digital — Manutenção de Computadores | ADS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="logicaDig.css">
+<link rel="stylesheet" href="botoes.css">
+</head>
+<body>
+
+<header>
+  <h1>⚡ Lógica Digital</h1>
+  <p>Manutenção de Computadores · ADS 1º Período · Faculdade Donaduzzi</p>
+  <div class="badge">Prof. Álvaro Leonel · Álgebra de Boole & Portas Lógicas</div>
+</header>
+
+<div class="containerBotoes">
+  <a href="index.html" class="btn btn-gradient">Sistema Operacional</a>
+  <a href="logica_digital_ads.html" class="btn btn-gradient">Logica Digital</a>
+  <a href="arquitetura_computadores_ADS.html" class="btn btn-gradient">Arq Computadores</a>
+  <a href="arquitetura_processadores.html" class="btn btn-gradient">Arq Processadores</a>
+</div>
+
+<div style="background:#fff;border-bottom:1px solid #e9ecef">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('teoria',this)">📚 Teoria</button>
+      <button class="tab" onclick="showTab('exemplos',this)">🔬 Exemplos</button>
+      <button class="tab" onclick="showTab('resumo',this)">📋 Resumo</button>
+      <button class="tab" onclick="showTab('quiz',this)">🎯 Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TEORIA ===================== -->
+<div id="teoria" class="tab-content active">
+<div class="container">
+
+  <div class="intro-band">
+    🧠 <strong>Por que isso importa?</strong> Tudo que o computador faz — somar, comparar, armazenar — é feito com combinações dessas portas. Entender lógica digital é entender <em>como o computador pensa</em>.
+  </div>
+
+  <!-- ORIGEM -->
+  <div class="card">
+    <div class="section-title">🏛️ De onde vem tudo isso?</div>
+    <div class="two-col">
+      <div>
+        <h3>George Boole (1815–1864)</h3>
+        <p>Em 1854, Boole criou uma matemática capaz de representar raciocínio lógico com números. Ele chamou de <strong>Álgebra de Boole</strong>. Na época, não havia computadores — era pura teoria matemática.</p>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Pense na Álgebra de Boole como um idioma inventado em 1854, mas que só ganhou utilidade prática 84 anos depois — quando alguém descobriu que máquinas podiam "falar" esse idioma.
+        </div>
+      </div>
+      <div>
+        <h3>Claude Shannon (1938)</h3>
+        <p>O engenheiro americano Shannon percebeu que a álgebra de Boole podia descrever <strong>circuitos elétricos com relés</strong> (liga/desliga). Publicou o trabalho que fundou a <em>eletrônica digital</em>.</p>
+        <div class="box box-conceito">
+          <div class="box-title">📌 Conceito-Chave</div>
+          <strong>Sistema Digital</strong> = sistema que trabalha apenas com dois estados: 0 (desligado, falso, ausente) e 1 (ligado, verdadeiro, presente). O oposto de sistema analógico, que trabalha com valores contínuos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NIVEIS LOGICOS -->
+  <div class="card">
+    <div class="section-title">⚡ Níveis Lógicos: o alfabeto digital</div>
+    <p>Em lógica digital, só existem <strong>dois valores possíveis</strong> para qualquer variável:</p>
+    <div class="two-col" style="margin-top:12px">
+      <div style="background:#f8f9fa;border-radius:12px;padding:16px;border:2px solid #dee2e6;text-align:center">
+        <div style="font-size:48px;font-weight:900;color:#ef4444">0</div>
+        <div style="font-weight:700;margin-bottom:8px;color:#374151">ZERO — FALSO</div>
+        <div style="font-size:13px;color:#6c757d;line-height:1.9">Portão fechado 🚪<br>Lâmpada apagada 💡<br>Chave aberta 🔌<br>Sem tensão elétrica<br>Resposta: NÃO</div>
+      </div>
+      <div style="background:#f8f9fa;border-radius:12px;padding:16px;border:2px solid #dee2e6;text-align:center">
+        <div style="font-size:48px;font-weight:900;color:#22c55e">1</div>
+        <div style="font-weight:700;margin-bottom:8px;color:#374151">UM — VERDADEIRO</div>
+        <div style="font-size:13px;color:#6c757d;line-height:1.9">Portão aberto 🚪<br>Lâmpada acesa 💡<br>Chave fechada 🔌<br>Com tensão elétrica<br>Resposta: SIM</div>
+      </div>
+    </div>
+    <div class="box box-pegadinha" style="margin-top:16px">
+      <div class="box-title">⚠️ Pegadinha clássica de prova</div>
+      Em lógica digital, <strong>chave aberta = 0</strong> e <strong>chave fechada = 1</strong>. Muita gente inverte! Pense assim: uma chave <em>fechada</em> deixa a corrente <em>passar</em> — deixa acender a lâmpada — então é 1. Uma chave <em>aberta</em> interrompe tudo — é 0.
+    </div>
+    <div class="box box-conceito">
+      <div class="box-title">📌 Fórmula para número de linhas da tabela-verdade</div>
+      Com <strong>N variáveis de entrada</strong>, a tabela-verdade tem <strong>2<sup>N</sup> linhas</strong>.
+      <br>2 variáveis → 4 linhas | 3 variáveis → 8 linhas | 4 variáveis → 16 linhas
+    </div>
+  </div>
+
+  <!-- PORTA AND -->
+  <div class="card">
+    <div class="section-title">🔵 Porta AND — Função E</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>A saída é <strong>1 somente quando TODAS as entradas forem 1</strong>. Se qualquer entrada for 0, a saída será 0.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="hi">A</span> <span class="op">·</span> <span class="hi">B</span> &nbsp;&nbsp;<span style="color:#94a3b8;font-size:14px">(lê-se: A E B)</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Duas fechaduras numa porta. Você só entra se <strong>AMBAS</strong> as chaves estiverem inseridas. Uma só não basta.
+        </div>
+        <div class="box box-analogia">
+          <div class="box-title">📱 Exemplo real</div>
+          App bancário: você só consegue fazer transferência se <strong>estiver logado E tiver saldo</strong>. As duas condições precisam ser verdadeiras.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade (2 entradas)</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = A·B</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td class="highlight-row">1</td><td class="highlight-row">1</td><td class="result-1">1</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ Só a última linha gera saída 1</p>
+        <svg class="gate-svg" width="120" height="60" viewBox="0 0 120 60">
+          <line x1="10" y1="20" x2="40" y2="20" stroke="#374151" stroke-width="2"/>
+          <line x1="10" y1="40" x2="40" y2="40" stroke="#374151" stroke-width="2"/>
+          <rect x="40" y="10" width="30" height="40" rx="0" fill="white" stroke="#374151" stroke-width="2"/>
+          <path d="M70,10 Q90,10 90,30 Q90,50 70,50" fill="white" stroke="#374151" stroke-width="2"/>
+          <line x1="90" y1="30" x2="110" y2="30" stroke="#374151" stroke-width="2"/>
+          <text x="5" y="23" font-size="11" font-family="monospace" fill="#374151">A</text>
+          <text x="5" y="43" font-size="11" font-family="monospace" fill="#374151">B</text>
+          <text x="112" y="34" font-size="11" font-family="monospace" fill="#374151">S</text>
+          <text x="52" y="34" font-size="11" font-family="monospace" fill="#2196f3" font-weight="bold">AND</text>
+        </svg>
+      </div>
+    </div>
+    <div class="box box-dica">
+      <div class="box-title">🎯 Dica de prova</div>
+      Para AND lembrar: <strong>"Todos precisam dizer SIM."</strong> Uma pessoa dizendo NÃO já cancela tudo. É a porta mais "exigente".
+    </div>
+  </div>
+
+  <!-- PORTA OR -->
+  <div class="card">
+    <div class="section-title">🟢 Porta OR — Função OU</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>A saída é <strong>1 quando PELO MENOS UMA entrada for 1</strong>. A saída só é 0 quando <strong>TODAS as entradas forem 0</strong>.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="hi">A</span> <span class="op">+</span> <span class="hi">B</span> &nbsp;&nbsp;<span style="color:#94a3b8;font-size:14px">(lê-se: A OU B)</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Duas chaves em <strong>paralelo</strong>. A lâmpada acende se fechar qualquer uma das chaves. As duas fechadas também acende.
+        </div>
+        <div class="box box-analogia">
+          <div class="box-title">📱 Exemplo real</div>
+          Notificação de delivery: você é notificado se o pedido <strong>chegou ao bairro OU saiu para entrega</strong>. Qualquer evento já dispara.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade (2 entradas)</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = A+B</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-1">1</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ Só a primeira linha gera saída 0</p>
+        <svg class="gate-svg" width="120" height="60" viewBox="0 0 120 60">
+          <line x1="10" y1="20" x2="38" y2="20" stroke="#374151" stroke-width="2"/>
+          <line x1="10" y1="40" x2="38" y2="40" stroke="#374151" stroke-width="2"/>
+          <path d="M38,10 Q50,10 55,30 Q50,50 38,50 Q50,30 38,10" fill="white" stroke="#374151" stroke-width="2"/>
+          <path d="M55,10 Q80,10 90,30 Q80,50 55,50" fill="white" stroke="#374151" stroke-width="2"/>
+          <line x1="90" y1="30" x2="110" y2="30" stroke="#374151" stroke-width="2"/>
+          <text x="5" y="23" font-size="11" font-family="monospace" fill="#374151">A</text>
+          <text x="5" y="43" font-size="11" font-family="monospace" fill="#374151">B</text>
+          <text x="112" y="34" font-size="11" font-family="monospace" fill="#374151">S</text>
+          <text x="55" y="34" font-size="11" font-family="monospace" fill="#22c55e" font-weight="bold">OR</text>
+        </svg>
+      </div>
+    </div>
+    <div class="box box-dica">
+      <div class="box-title">🎯 Dica de prova</div>
+      Para OR lembrar: <strong>"Basta um dizer SIM."</strong> É a porta mais "democrática" — só reprova quando TODOS dizem NÃO.
+    </div>
+  </div>
+
+  <!-- PORTA NOT -->
+  <div class="card">
+    <div class="section-title">🔴 Porta NOT — Função NÃO (Inversor)</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>Inverte a entrada. Se entrar <strong>0, sai 1</strong>. Se entrar <strong>1, sai 0</strong>. É a mais simples: tem UMA entrada e UMA saída.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="neg">Ā</span> &nbsp;&nbsp;<span style="color:#94a3b8;font-size:14px">(lê-se: NÃO A ou A barra)</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          É o botão de inverter modo: se o celular está no modo <strong>claro</strong> (1), o NOT o coloca no modo <strong>escuro</strong> (0). Simples assim.
+        </div>
+        <div class="box box-pegadinha">
+          <div class="box-title">⚠️ Atenção</div>
+          A bolinha (∘) na saída do símbolo indica inversão. Quando aparecer em outros circuitos, esse "bolinha" sempre significa NOT aplicado naquele ponto.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>S = Ā</th></tr>
+          <tr><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td class="result-0">0</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ Sempre o oposto!</p>
+        <svg class="gate-svg" width="120" height="50" viewBox="0 0 120 50">
+          <line x1="10" y1="25" x2="40" y2="25" stroke="#374151" stroke-width="2"/>
+          <polygon points="40,10 40,40 72,25" fill="white" stroke="#374151" stroke-width="2"/>
+          <circle cx="76" cy="25" r="5" fill="white" stroke="#374151" stroke-width="2"/>
+          <line x1="81" y1="25" x2="110" y2="25" stroke="#374151" stroke-width="2"/>
+          <text x="5" y="29" font-size="11" font-family="monospace" fill="#374151">A</text>
+          <text x="112" y="29" font-size="11" font-family="monospace" fill="#374151">S</text>
+          <text x="48" y="29" font-size="10" font-family="monospace" fill="#a855f7" font-weight="bold">NOT</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTA NAND -->
+  <div class="card">
+    <div class="section-title">🟡 Porta NAND — Função NÃO-E</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>NAND = AND + NOT. É o AND com a saída <strong>invertida</strong>. A saída é <strong>0 somente quando TODAS as entradas forem 1</strong> (o contrário do AND).</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="neg">‾</span><span class="hi">(A·B)</span> &nbsp;&nbsp;<span style="color:#94a3b8;font-size:14px">(lê-se: NÃO A E B)</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Alarme de segurança de cofre: o alarme toca (1 = ativo) a menos que <strong>DOIS funcionários autorizados simultaneamente</strong> coloquem a chave (aí sim ele desativa). Se só um colocar, o alarme continua.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = <span style="text-decoration:overline">A·B</span></th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ Inverso exato do AND</p>
+      </div>
+    </div>
+    <div class="box box-dica">
+      <div class="box-title">🎯 Dica estratégica</div>
+      NAND e NOR são chamadas de <strong>"portas universais"</strong> — com elas sozinhas você consegue montar qualquer circuito lógico. Isso cai muito em prova teórica!
+    </div>
+  </div>
+
+  <!-- PORTA NOR -->
+  <div class="card">
+    <div class="section-title">🩷 Porta NOR — Função NÃO-OU</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>NOR = OR + NOT. É o OR com a saída <strong>invertida</strong>. A saída é <strong>1 somente quando TODAS as entradas forem 0</strong>.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="neg">‾</span><span class="hi">(A+B)</span> &nbsp;&nbsp;<span style="color:#94a3b8;font-size:14px">(lê-se: NÃO A OU B)</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Sistema de "silêncio total" de uma biblioteca: só está em silêncio (1) quando <strong>NENHUM barulho</strong> foi detectado. Qualquer barulho (qualquer entrada = 1) derruba o silêncio.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = <span style="text-decoration:overline">A+B</span></th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ Inverso exato do OR</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTA XOR -->
+  <div class="card">
+    <div class="section-title">💚 Porta XOR — OU Exclusivo</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>XOR = "ou um, ou outro, mas não os dois". A saída é <strong>1 quando as entradas são DIFERENTES</strong>. Se forem iguais, saída é 0.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="hi">A</span> <span class="op">⊕</span> <span class="hi">B</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          O interruptor de corredor: você acende/apaga a luz de <strong>qualquer um dos dois interruptores</strong>. Se os dois estão na mesma posição (ambos pra cima ou ambos pra baixo), a luz fica num estado. Se estão em posições diferentes, fica no outro.
+        </div>
+        <div class="box box-pegadinha">
+          <div class="box-title">⚠️ Pegadinha importante</div>
+          O XOR <strong>só funciona com 2 entradas</strong>! Ao contrário de AND, OR, NAND e NOR que podem ter mais entradas, o XOR e o XNOR são definidos apenas para 2 variáveis.
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = A⊕B</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ 1 quando são DIFERENTES</p>
+        <div class="box box-dica" style="margin-top:12px">
+          <div class="box-title">💡 Aplicação real</div>
+          XOR é usado em <strong>criptografia e detecção de erros</strong> em dados. Se A XOR B = 0, os dados são iguais; se = 1, houve diferença (erro!).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTA XNOR -->
+  <div class="card">
+    <div class="section-title">🍊 Porta XNOR — Coincidência / NOU Exclusivo</div>
+    <div class="two-col">
+      <div>
+        <h3>O que é?</h3>
+        <p>XNOR = XOR invertido. A saída é <strong>1 quando as entradas são IGUAIS</strong> (coincidência). É o complemento exato do XOR.</p>
+        <div class="formula-box"><span class="hi">S</span> <span class="op">=</span> <span class="hi">A</span> <span class="op">⊙</span> <span class="hi">B</span></div>
+        <div class="box box-analogia">
+          <div class="box-title">🎭 Analogia</div>
+          Detector de similaridade: dois sensores de uma porta automática. A porta abre (1) somente quando <strong>ambos detectam o mesmo estado</strong> (os dois com pessoa ou os dois sem).
+        </div>
+      </div>
+      <div>
+        <h3>Tabela-Verdade</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>S = A⊙B</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-1">1</td></tr>
+        </table>
+        <p style="font-size:13px;color:#6c757d;margin-top:8px;text-align:center">↑ 1 quando são IGUAIS</p>
+      </div>
+    </div>
+    <div class="box box-dica">
+      <div class="box-title">🎯 Macete XOR vs XNOR</div>
+      XOR e XNOR são complementares: a coluna S de um é o inverso do outro. Se souber um, basta inverter tudo para ter o outro!
+    </div>
+  </div>
+
+  <!-- EXPRESSÕES DE CIRCUITOS -->
+  <div class="card">
+    <div class="section-title">🔗 Obtendo Expressões de Circuitos</div>
+    <p>Um circuito lógico é feito de portas conectadas. Para obter a expressão booleana de um circuito, analise porta por porta da <strong>esquerda para a direita</strong>, nomeando as saídas intermediárias.</p>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Identifique cada porta</h4>
+          <p>Separe o circuito em blocos. Cada porta tem suas entradas e uma saída.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Escreva a expressão de cada saída intermediária</h4>
+          <p>Nomeie saídas parciais como S₁, S₂... e escreva a expressão de cada uma.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Substitua as variáveis intermediárias</h4>
+          <p>A expressão final S é obtida substituindo S₁, S₂... pelos seus valores.</p>
+        </div>
+      </div>
+    </div>
+    <div class="box box-conceito" style="margin-top:16px">
+      <div class="box-title">📌 Exemplo: AND → OR</div>
+      Circuito: porta AND com entradas A e B, cuja saída alimenta porta OR junto com C.<br>
+      → S₁ = A·B (saída da AND)<br>
+      → S = S₁ + C (saída da OR)<br>
+      → <strong>Expressão final: S = A·B + C</strong>
+    </div>
+  </div>
+
+  <!-- CIRCUITOS DE EXPRESSÕES -->
+  <div class="card">
+    <div class="section-title">✏️ Desenhando Circuitos a partir de Expressões</div>
+    <p>O processo inverso: dada uma expressão booleana, monte o circuito. Siga a <strong>hierarquia das operações</strong> (igual à álgebra comum):</p>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Resolva os parênteses primeiro</h4>
+          <p>Cada expressão entre parênteses vira uma porta. Ex: (A+B) → porta OR.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Depois as multiplicações (ANDs)</h4>
+          <p>Ponto (·) ou letras juntas = AND. Ex: A·B·C → porta AND com 3 entradas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Por último as somas (ORs)</h4>
+          <p>Sinal (+) = OR. Ex: S₁ + S₂ → porta OR com as saídas anteriores.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Lembre-se das barras (NOTs)</h4>
+          <p>Variável com barra = NOT. Ex: Ā = NOT(A). Desenhe um inversor na entrada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELA-VERDADE DE EXPRESSÃO -->
+  <div class="card">
+    <div class="section-title">📊 Obtendo Expressão de uma Tabela-Verdade</div>
+    <p>Este é o caso mais usado na prática: você tem a tabela e precisa da expressão. O método é chamado de <strong>Soma de Mintermos</strong>:</p>
+    <div class="box box-conceito">
+      <div class="box-title">📌 Método: Soma de Mintermos</div>
+      <strong>Olhe apenas as linhas onde S = 1.</strong><br>
+      Para cada uma dessas linhas, monte um produto (AND) das variáveis:<br>
+      — Se a variável vale 1 na linha → escreva ela normal (A)<br>
+      — Se a variável vale 0 na linha → escreva ela negada (Ā)<br>
+      Depois <strong>some (OR) todos esses produtos</strong>.
+    </div>
+    <div class="box box-pegadinha">
+      <div class="box-title">⚠️ Erro comum</div>
+      Iniciantes olham as linhas onde S = 0 e tentam montar a expressão por elas. Errado! <strong>Sempre trabalhe com as linhas onde S = 1.</strong>
+    </div>
+  </div>
+
+</div>
+</div><!-- fim teoria -->
+
+<!-- ===================== EXEMPLOS ===================== -->
+<div id="exemplos" class="tab-content">
+<div class="container">
+
+  <div class="card">
+    <div class="section-title">🔬 Exemplo 1 — Expressão de Circuito</div>
+    <p>Dado o circuito: <strong>porta AND(A,B) → saída S₁ → porta OR(S₁, C) → saída S</strong></p>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Primeira porta: AND</h4>
+          <p>Entradas A e B numa AND → <span class="expr">S₁ = A · B</span></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Segunda porta: OR</h4>
+          <p>S₁ e C entram numa OR → <span class="expr">S = S₁ + C</span></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Substituição final</h4>
+          <p>Substitui S₁: <span class="expr">S = A · B + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="box box-dica"><div class="box-title">💡 Conclusão</div>A saída S é 1 quando (A e B são 1) OU quando C for 1.</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🔬 Exemplo 2 — Circuito de Expressão Booleana</div>
+    <p>Monte o circuito para: <span class="expr">S = (A+B) · C · (B+D)</span></p>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Parêntese 1: (A+B)</h4>
+          <p>Soma = OR. → Porta OR com entradas A e B. Saída = ①</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Parêntese 2: (B+D)</h4>
+          <p>Soma = OR. → Porta OR com entradas B e D. Saída = ②</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Produto: ① · C · ②</h4>
+          <p>Multiplicação = AND. → Porta AND com 3 entradas: ①, C e ②. Saída = S.</p>
+        </div>
+      </div>
+    </div>
+    <div class="box box-conceito"><div class="box-title">📌 Resumo do circuito</div>2 portas OR alimentando uma porta AND de 3 entradas. O sinal B é compartilhado entre a primeira OR e a segunda OR.</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🔬 Exemplo 3 — Tabela-Verdade → Expressão Booleana</div>
+    <p>Dada a tabela abaixo, encontre a expressão:</p>
+    <table class="truth-table" style="margin-bottom:16px">
+      <tr><th>A</th><th>B</th><th>S</th></tr>
+      <tr><td>0</td><td>0</td><td class="result-1 highlight-row">1 ← linha 1</td></tr>
+      <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+      <tr><td>1</td><td>0</td><td class="result-1 highlight-row">1 ← linha 3</td></tr>
+      <tr><td>1</td><td>1</td><td class="result-1 highlight-row">1 ← linha 4</td></tr>
+    </table>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Linha 1 (A=0, B=0): S=1</h4>
+          <p>A=0 → negado → Ā | B=0 → negado → B̄ | Produto: <strong>Ā · B̄</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Linha 3 (A=1, B=0): S=1</h4>
+          <p>A=1 → normal → A | B=0 → negado → B̄ | Produto: <strong>A · B̄</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Linha 4 (A=1, B=1): S=1</h4>
+          <p>A=1 → normal → A | B=1 → normal → B | Produto: <strong>A · B</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Some todos os produtos</h4>
+          <p><span class="expr">S = Ā·B̄ + A·B̄ + A·B</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="box box-dica"><div class="box-title">🎯 Verificação rápida</div>Substitua A=0,B=1 na expressão: 1·0 + 0·0 + 0·1 = 0. ✅ Bate com a tabela (S=0 na linha 2).</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🔬 Exemplo 4 — Tabela com 4 variáveis</div>
+    <p>Para a expressão <span class="expr">S = A·B̄·C + A·D̄ + Ā·B·D</span>, a tabela tem <strong>2⁴ = 16 linhas</strong>.</p>
+    <div class="box box-conceito">
+      <div class="box-title">📌 Como preencher a tabela com 4 variáveis</div>
+      Crie colunas separadas para cada membro da expressão (1º membro, 2º membro, 3º membro).
+      Preencha cada coluna com os resultados. O resultado final S=1 se qualquer membro der 1.
+    </div>
+    <table class="truth-table" style="font-size:13px">
+      <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>A·B̄·C</th><th>A·D̄</th><th>Ā·B·D</th><th>S</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="result-0">0</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="result-0">0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="result-1">1</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="result-1">1</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="result-1">1</td></tr>
+    </table>
+    <p style="font-size:13px;color:#6c757d;text-align:center;margin-top:8px">(tabela resumida; a completa tem 16 linhas)</p>
+    <div class="box box-dica">
+      <div class="box-title">🎯 Estratégia de prova para tabelas grandes</div>
+      Em prova com tempo limitado, preencha só as colunas intermediárias críticas. Verifique linha por linha se ao menos 1 membro da soma dá 1.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🔬 Exemplo 5 — Identificando a porta pela tabela-verdade</div>
+    <p>Em prova, podem te dar uma tabela e perguntar qual porta é. Use este guia:</p>
+    <div class="gate-grid">
+      <div class="gate-card">
+        <div class="gate-name" style="color:#2196f3">AND <span class="gate-badge badge-and">S=A·B</span></div>
+        <div class="gate-rule">Só S=1 quando <strong>TODOS = 1</strong>.<br>Última linha da tabela = 1, resto = 0.</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#22c55e">OR <span class="gate-badge badge-or">S=A+B</span></div>
+        <div class="gate-rule">S=0 só quando <strong>TODOS = 0</strong>.<br>Primeira linha = 0, resto = 1.</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#a855f7">NOT <span class="gate-badge badge-not">S=Ā</span></div>
+        <div class="gate-rule"><strong>Inverte</strong> sempre.<br>0→1 e 1→0. Só 1 entrada.</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#f59e0b">NAND <span class="gate-badge badge-nand">S=‾(A·B)</span></div>
+        <div class="gate-rule">Só S=0 quando <strong>TODOS = 1</strong>.<br>Inverso do AND.</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#ec4899">NOR <span class="gate-badge badge-nor">S=‾(A+B)</span></div>
+        <div class="gate-rule">S=1 só quando <strong>TODOS = 0</strong>.<br>Inverso do OR.</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#10b981">XOR <span class="gate-badge badge-xor">S=A⊕B</span></div>
+        <div class="gate-rule">S=1 quando entradas <strong>DIFERENTES</strong>.<br>Só 2 entradas!</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-name" style="color:#f97316">XNOR <span class="gate-badge badge-xnor">S=A⊙B</span></div>
+        <div class="gate-rule">S=1 quando entradas <strong>IGUAIS</strong>.<br>Inverso do XOR. Só 2 entradas!</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- fim exemplos -->
+
+<!-- ===================== RESUMO ===================== -->
+<div id="resumo" class="tab-content">
+<div class="container">
+
+  <div class="card">
+    <div class="section-title">📋 Tabela Geral das 7 Portas Lógicas</div>
+    <div style="overflow-x:auto">
+    <table class="summary-table">
+      <tr>
+        <th>Porta</th>
+        <th>Nome PT</th>
+        <th>Fórmula</th>
+        <th>Quando S=1?</th>
+        <th>Quando S=0?</th>
+        <th>Limite entradas</th>
+      </tr>
+      <tr>
+        <td><strong style="color:#2196f3">AND</strong></td>
+        <td>E</td>
+        <td><code>S = A·B</code></td>
+        <td>Todas = 1</td>
+        <td>Qualquer = 0</td>
+        <td><span class="tag tag-green">Ilimitado</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#22c55e">OR</strong></td>
+        <td>OU</td>
+        <td><code>S = A+B</code></td>
+        <td>Qualquer = 1</td>
+        <td>Todas = 0</td>
+        <td><span class="tag tag-green">Ilimitado</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#a855f7">NOT</strong></td>
+        <td>NÃO</td>
+        <td><code>S = Ā</code></td>
+        <td>Entrada = 0</td>
+        <td>Entrada = 1</td>
+        <td><span class="tag tag-blue">Apenas 1</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#f59e0b">NAND</strong></td>
+        <td>NÃO-E</td>
+        <td><code>S = ‾(A·B)</code></td>
+        <td>Qualquer = 0</td>
+        <td>Todas = 1</td>
+        <td><span class="tag tag-green">Ilimitado</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#ec4899">NOR</strong></td>
+        <td>NÃO-OU</td>
+        <td><code>S = ‾(A+B)</code></td>
+        <td>Todas = 0</td>
+        <td>Qualquer = 1</td>
+        <td><span class="tag tag-green">Ilimitado</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#10b981">XOR</strong></td>
+        <td>OU Exclusivo</td>
+        <td><code>S = A⊕B</code></td>
+        <td>Entradas DIFERENTES</td>
+        <td>Entradas IGUAIS</td>
+        <td><span class="tag tag-orange">Apenas 2</span></td>
+      </tr>
+      <tr>
+        <td><strong style="color:#f97316">XNOR</strong></td>
+        <td>Coincidência</td>
+        <td><code>S = A⊙B</code></td>
+        <td>Entradas IGUAIS</td>
+        <td>Entradas DIFERENTES</td>
+        <td><span class="tag tag-orange">Apenas 2</span></td>
+      </tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">⚡ Tabelas-Verdade Lado a Lado</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
+      <div>
+        <p style="font-weight:700;text-align:center;color:#2196f3;margin-bottom:6px">AND</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-1">1</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;color:#22c55e;margin-bottom:6px">OR</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-1">1</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;color:#f59e0b;margin-bottom:6px">NAND</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;color:#ec4899;margin-bottom:6px">NOR</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;color:#10b981;margin-bottom:6px">XOR</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-0">0</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;color:#f97316;margin-bottom:6px">XNOR</p>
+        <table class="truth-table" style="width:100%">
+          <tr><th>A</th><th>B</th><th>S</th></tr>
+          <tr><td>0</td><td>0</td><td class="result-1">1</td></tr>
+          <tr><td>0</td><td>1</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>0</td><td class="result-0">0</td></tr>
+          <tr><td>1</td><td>1</td><td class="result-1">1</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="box box-pegadinha" style="margin-top:16px">
+      <div class="box-title">⚠️ Relação entre pares complementares</div>
+      AND ↔ NAND (inversos) | OR ↔ NOR (inversos) | XOR ↔ XNOR (inversos) | Qualquer porta + NOT na saída = sua versão N (negada).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🗺️ Mapa Mental — Lógica Digital</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="box box-conceito">
+        <div class="box-title">📌 Fórmulas dos operadores</div>
+        AND: ponto (·) ou sem símbolo → <strong>multiplicação</strong><br>
+        OR: sinal de mais (+) → <strong>soma</strong><br>
+        NOT: barra sobre a variável → <strong>inversão</strong><br>
+        XOR: ⊕ | XNOR: ⊙
+      </div>
+      <div class="box box-dica">
+        <div class="box-title">🎯 Hierarquia de operações</div>
+        1. NOT (barra) — maior prioridade<br>
+        2. AND (multiplicação) — média<br>
+        3. OR (soma) — menor prioridade<br>
+        4. Parênteses sempre primeiro!
+      </div>
+      <div class="box box-analogia">
+        <div class="box-title">🎭 Analogias-chave para memorizar</div>
+        AND = chaves em <strong>série</strong> (precisam todas)<br>
+        OR = chaves em <strong>paralelo</strong> (basta uma)<br>
+        NOT = inversor / botão de inversão
+      </div>
+      <div class="box box-pegadinha">
+        <div class="box-title">⚠️ Pegadinhas mais cobradas</div>
+        • Chave aberta = 0, fechada = 1<br>
+        • XOR e XNOR: APENAS 2 entradas<br>
+        • NAND e NOR são portas universais<br>
+        • 2ᴺ linhas na tabela-verdade<br>
+        • Na tabela→expressão: use só linhas S=1
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">📅 Linha do Tempo da Lógica Digital</div>
+    <div class="step-flow">
+      <div class="step">
+        <div class="step-num" style="background:#7c3aed">1854</div>
+        <div class="step-content">
+          <h4>George Boole</h4>
+          <p>Publica <em>An Investigation of the Laws of Thought</em> — cria a Álgebra de Boole. Matemática pura, sem aplicação prática imediata.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:#0f3460">1938</div>
+        <div class="step-content">
+          <h4>Claude Shannon</h4>
+          <p>Aplica Álgebra de Boole em circuitos elétricos de telefonia. Funda a Eletrônica Digital como campo tecnológico.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:#22c55e">Hoje</div>
+        <div class="step-content">
+          <h4>Todo computador, smartphone e processador</h4>
+          <p>Funcionam com bilhões dessas portas lógicas gravadas em silício, executando as mesmas 7 operações básicas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- fim resumo -->
+
+<!-- ===================== QUIZ ===================== -->
+<div id="quiz" class="tab-content">
+<div class="container">
+  <div class="card">
+    <div class="section-title">🎯 Quiz — Lógica Digital</div>
+    <p style="margin-bottom:16px;color:#6c757d">10 questões no estilo de prova. Clique na alternativa e veja o feedback imediato com a explicação.</p>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div id="quizContainer"></div>
+    <div class="quiz-score" id="quizScore" style="display:none">
+      <h3 id="scoreTitle"></h3>
+      <p id="scoreText"></p>
+      <button class="btn-quiz" onclick="resetQuiz()">🔄 Refazer Quiz</button>
+    </div>
+  </div>
+</div>
+</div><!-- fim quiz -->
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// QUIZ DATA
+const questions = [
+  {
+    q:"Em lógica digital, uma chave FECHADA equivale a qual nível lógico?",
+    opts:["Nível lógico 0","Nível lógico 1","Depende da tensão","Nível analógico"],
+    correct:1,
+    exp:"Chave fechada = corrente passa = lâmpada acesa = 1. Chave aberta = corrente não passa = lâmpada apagada = 0. Esse é um dos erros mais comuns de iniciantes."
+  },
+  {
+    q:"A porta AND com entradas A=1 e B=0 produz qual saída?",
+    opts:["S = 1","S = 0","S = indefinido","S = A"],
+    correct:1,
+    exp:"AND só gera saída 1 quando TODAS as entradas são 1. Como B=0, a saída é 0. Pense: 1 × 0 = 0."
+  },
+  {
+    q:"Para uma tabela-verdade com 3 variáveis de entrada (A, B, C), quantas linhas ela possui?",
+    opts:["6 linhas","8 linhas","4 linhas","16 linhas"],
+    correct:1,
+    exp:"A fórmula é 2ᴺ, onde N é o número de variáveis. Com N=3: 2³ = 8 linhas."
+  },
+  {
+    q:"Qual porta lógica tem saída igual a 1 SOMENTE quando TODAS as entradas são 0?",
+    opts:["AND","OR","NOR","NAND"],
+    correct:2,
+    exp:"NOR = NOT + OR. O OR só produz 0 quando todas as entradas são 0. O NOT inverte esse 0 para 1. Logo, NOR=1 apenas quando todas as entradas são 0."
+  },
+  {
+    q:"A expressão booleana S = Ā representa qual porta?",
+    opts:["AND","OR","XOR","NOT (Inversor)"],
+    correct:3,
+    exp:"A barra sobre A significa inversão (complemento). Isso é exatamente a função NOT: inverte o valor da entrada. Se A=1, S=0; se A=0, S=1."
+  },
+  {
+    q:"Uma porta XOR com entradas A=1 e B=1 produz:",
+    opts:["S = 1","S = 0","S = 2","Erro — XOR não aceita duas entradas"],
+    correct:1,
+    exp:"XOR produz 1 quando as entradas são DIFERENTES. Como A=1 e B=1 são IGUAIS, a saída é 0. Lembre-se: XOR = 'ou um, ou outro, mas não os dois'."
+  },
+  {
+    q:"NAND e NOR são chamadas de portas universais porque:",
+    opts:["São as mais rápidas","Com elas sozinhas é possível implementar qualquer função lógica","Têm o maior número de entradas","Foram inventadas antes das outras"],
+    correct:1,
+    exp:"NAND e NOR são 'universais' pois qualquer circuito lógico, por mais complexo que seja, pode ser construído usando apenas portas NAND (ou apenas NOR). Isso é amplamente cobrado em provas teóricas."
+  },
+  {
+    q:"Dado o circuito: porta OR(A,B) → saída S₁ → porta AND(S₁, C) → saída S. Qual a expressão final?",
+    opts:["S = A + B · C","S = (A+B) · C","S = A · B + C","S = A + B + C"],
+    correct:1,
+    exp:"S₁ = A+B (saída da OR). Em seguida, S = S₁ · C (AND de S₁ com C). Substituindo: S = (A+B)·C. Os parênteses são obrigatórios para manter a precedência correta."
+  },
+  {
+    q:"Ao extrair uma expressão booleana de uma tabela-verdade, em quais linhas você deve trabalhar?",
+    opts:["Apenas nas linhas onde S = 0","Apenas nas linhas onde S = 1","Em todas as linhas","Nas linhas do meio da tabela"],
+    correct:1,
+    exp:"O método da 'Soma de Mintermos' usa apenas as linhas onde S=1. Para cada uma dessas linhas, monta-se um produto (AND) das variáveis, e todos esses produtos são somados (OR)."
+  },
+  {
+    q:"Qual é a diferença entre XOR e XNOR?",
+    opts:["XOR aceita mais entradas que XNOR","XOR=1 quando entradas DIFERENTES; XNOR=1 quando entradas IGUAIS","XOR foi criado antes do XNOR","XNOR é apenas outro nome para NOR"],
+    correct:1,
+    exp:"XOR (OU Exclusivo) e XNOR (Coincidência) são complementares: onde um dá 1, o outro dá 0, e vice-versa. XOR detecta DIFERENÇA; XNOR detecta IGUALDADE. Ambos só funcionam com 2 entradas."
+  }
+];
+
+let answered = 0;
+let score = 0;
+
+function buildQuiz(){
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  answered = 0; score = 0;
+  updateProgress();
+  questions.forEach((q,i)=>{
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'q'+i;
+    div.innerHTML = `
+      <h4><span class="q-num">Q${i+1}</span>${q.q}</h4>
+      <div class="quiz-options">
+        ${q.opts.map((o,j)=>`<button class="quiz-opt" onclick="answer(${i},${j})">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="exp${i}">${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answer(qi,oi){
+  const qDiv = document.getElementById('q'+qi);
+  if(qDiv.classList.contains('correct')||qDiv.classList.contains('wrong')) return;
+  const opts = qDiv.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  const correct = questions[qi].correct;
+  if(oi===correct){
+    opts[oi].classList.add('selected-correct');
+    qDiv.classList.add('correct');
+    score++;
+  } else {
+    opts[oi].classList.add('selected-wrong');
+    opts[correct].classList.add('show-correct');
+    qDiv.classList.add('wrong');
+  }
+  document.getElementById('exp'+qi).classList.add('show');
+  answered++;
+  updateProgress();
+  if(answered===questions.length) showScore();
+}
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width=(answered/questions.length*100)+'%';
+}
+
+function showScore(){
+  const s = document.getElementById('quizScore');
+  const pct = Math.round(score/questions.length*100);
+  let emoji='', msg='';
+  if(pct>=90){emoji='🏆';msg='Excelente! Você domina lógica digital.';}
+  else if(pct>=70){emoji='💪';msg='Bom resultado! Revise os pontos errados.';}
+  else if(pct>=50){emoji='📚';msg='Metade do caminho. Releia a aba Teoria!';}
+  else{emoji='🔄';msg='Continue estudando. Volte às tabelas-verdade!';}
+  document.getElementById('scoreTitle').textContent=`${emoji} ${score}/${questions.length} — ${pct}%`;
+  document.getElementById('scoreText').textContent=msg;
+  s.style.display='block';
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetQuiz(){
+  document.getElementById('quizScore').style.display='none';
+  buildQuiz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>

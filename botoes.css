@@ -1,0 +1,35 @@
+/* Configuração básica do container */
+.containerBotoes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  padding: 50px;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Base Comum para todos os links */
+.btn {
+  text-decoration: none;
+  padding: 15px 30px;
+  font-weight: bold;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* 1. GRADIENTE MODERNO */
+.btn-gradient {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+  min-width: 230px;
+}
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+}

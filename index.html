@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Operacionais — ADS 1º Período</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sitsOp.css">
+<link rel="stylesheet" href="botoes.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">ADS · 1º Período · Manutenção de Computadores</div>
+  <h1>🖥️ Sistemas Operacionais</h1>
+  <p>Do zero ao domínio — com analogias, exemplos reais e quiz de fixação</p>
+</div>
+
+<div class="containerBotoes">
+  <a href="index.html" class="btn btn-gradient">Sistema Operacional</a>
+  <a href="logica_digital_ads.html" class="btn btn-gradient">Logica Digital</a>
+  <a href="arquitetura_computadores_ADS.html" class="btn btn-gradient">Arq Computadores</a>
+  <a href="arquitetura_processadores.html" class="btn btn-gradient">Arq Processadores</a>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('teoria')">📚 Teoria</button>
+    <button class="tab-btn" onclick="showTab('exemplos')">💡 Exemplos</button>
+    <button class="tab-btn" onclick="showTab('resumo')">⚡ Resumo</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+  </div>
+
+  <!-- ====== TEORIA ====== -->
+  <div id="teoria" class="tab-content active">
+
+    <div class="section">
+      <div class="section-title">🔍 O que é um Sistema Operacional?</div>
+
+      <p>Antes de tudo: imagine que você comprou um carro novo. O motor, as rodas e a direção são o <strong>hardware</strong>. Mas para você conseguir dirigir sem precisar controlar cada pistão manualmente, existe um conjunto de sistemas — painel, câmbio automático, direção assistida — que faz a ponte entre você e a máquina. Esse conjunto é o <strong>Sistema Operacional (SO)</strong> do computador.</p>
+
+      <div class="box box-conceito">
+        <div class="box-label">🧠 Conceito-Chave</div>
+        <p><strong>Sistema Operacional (SO)</strong> é um software (ou conjunto de softwares) que serve de <strong>interface entre o hardware do computador e o usuário</strong>. Ele gerencia recursos, controla tarefas e abstrai a complexidade do hardware.</p>
+      </div>
+
+      <div class="box box-analogia">
+        <div class="box-label">🎭 Analogia Forte</div>
+        <p>Pensa no SO como o <strong>gerente de um restaurante</strong>. O cozinheiro (CPU), os ingredientes (memória), as mesas (dispositivos de I/O) são recursos. O gerente decide quem usa o quê, quando e por quanto tempo — sem o gerente, seria caos total.</p>
+      </div>
+
+      <p>Há <strong>duas formas de enxergar</strong> um SO:</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>👆 Visão Top-Down (de cima pra baixo)</h4>
+          <p>Perspectiva do <strong>usuário/desenvolvedor de app</strong>. O SO provê <em>abstração do hardware</em> — você abre o Spotify sem precisar programar a placa de som. O SO faz o trabalho sujo por você.</p>
+        </div>
+        <div class="card">
+          <h4>👇 Visão Bottom-Up (de baixo pra cima)</h4>
+          <p>Perspectiva do <strong>sistema em si</strong>. O SO age como <em>gerenciador de recursos</em>, decidindo quais tarefas rodam, quando e quais recursos (tela, rede, memória) podem usar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">⚙️ O que o SO faz?</div>
+
+      <p>O sistema de computação é formado por <strong>hardware + software + dados</strong>. O SO é o maestro que coordena tudo isso. Suas 3 funções principais:</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#eff6ff;color:#1d4ed8;">📋</div>
+          <div class="tl-body">
+            <h4>Gerenciamento de Tarefas</h4>
+            <p>Decide quais programas rodam, quando e por quanto tempo. Ex: você abre o Chrome e o Spotify ao mesmo tempo — o SO reveza o uso da CPU entre eles.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#ecfdf5;color:#10b981;">💾</div>
+          <div class="tl-body">
+            <h4>Gerenciamento de Memória</h4>
+            <p>Controla qual espaço da RAM cada programa ocupa. Evita que um app invada a memória de outro. Ex: o Word não "acessa" os dados do seu banco aberto no navegador.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#f5f3ff;color:#8b5cf6;">🔌</div>
+          <div class="tl-body">
+            <h4>Gerenciamento de Recursos</h4>
+            <p>Coordena o uso de dispositivos de I/O (teclado, mouse, impressora, USB) e sistemas de arquivos (FAT, NTFS, EXT3). Também implementa protocolos como TCP/IP.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box box-pegadinha">
+        <div class="box-label">⚠️ Pegadinha de Prova</div>
+        <p>O SO não é só o Windows que você instala. Ele inclui: <strong>kernel</strong> (núcleo que fica sempre na memória) + programas do sistema + middleware (em móveis). O <strong>kernel é o coração</strong> — o único programa que fica rodando o tempo todo. Chrome, Word, etc. são <em>programas aplicativos</em>, não fazem parte do kernel.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">👤 Ponto de Vista do Usuário</div>
+
+      <p>O SO muda de "cara" dependendo de quem usa e como usa:</p>
+
+      <table>
+        <tr>
+          <th>Contexto</th>
+          <th>Foco do SO</th>
+          <th>Exemplo Real</th>
+        </tr>
+        <tr>
+          <td><strong>PC doméstico</strong></td>
+          <td>Facilidade de uso (1 usuário)</td>
+          <td>Windows 11 no seu notebook</td>
+        </tr>
+        <tr>
+          <td><strong>Mainframe / servidor</strong></td>
+          <td>Utilização máxima dos recursos (vários usuários)</td>
+          <td>Linux em servidor de banco</td>
+        </tr>
+        <tr>
+          <td><strong>Rede corporativa</strong></td>
+          <td>Equilíbrio: usabilidade + compartilhamento</td>
+          <td>Windows Server numa empresa</td>
+        </tr>
+        <tr>
+          <td><strong>Smartphone/tablet</strong></td>
+          <td>Conveniência + tela touch</td>
+          <td>Android / iOS</td>
+        </tr>
+        <tr>
+          <td><strong>Sistemas embarcados</strong></td>
+          <td>Operação sem intervenção do usuário</td>
+          <td>SO do freio ABS do seu carro</td>
+        </tr>
+      </table>
+
+      <div class="box box-dica">
+        <div class="box-label">💡 Dica Estratégica</div>
+        <p>Em prova, se perguntarem qual o objetivo do SO num <strong>PC pessoal</strong> → resposta: <em>facilidade de uso</em>. Num <strong>mainframe/servidor</strong> → <em>maximizar utilização dos recursos</em>. Essa distinção cai muito!</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🖥️ Ponto de Vista do Sistema</div>
+
+      <p>Do ponto de vista interno, o SO é um <strong>alocador de recursos</strong> e um <strong>programa de controle</strong>:</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>🗂️ Alocador de Recursos</h4>
+          <p>Recebe pedidos de vários programas (tempo de CPU, RAM, espaço em disco, acesso a dispositivos) e decide, de forma eficiente e justa, quem recebe o quê e quando.</p>
+        </div>
+        <div class="card">
+          <h4>🎮 Programa de Controle</h4>
+          <p>Gerencia a execução dos programas dos usuários para <strong>evitar erros e uso impróprio</strong> do computador. Controla principalmente dispositivos de I/O.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏗️ Estrutura: Multiprogramação</div>
+
+      <p>Um dos recursos mais poderosos do SO é a <strong>multiprogramação</strong>. Sem ela, quando um programa parava para esperar (ex: ler um arquivo), a CPU ficaria ociosa — um desperdício enorme.</p>
+
+      <div class="box box-analogia">
+        <div class="box-label">🎭 Analogia</div>
+        <p>Imagine um cozinheiro (CPU) que precisa esperar a água ferver (operação de I/O). Sem multiprogramação: fica parado olhando a panela. Com multiprogramação: enquanto espera, já começa a cortar os legumes (outro job). Ninguém fica à toa!</p>
+      </div>
+
+      <p>Como funciona na prática:</p>
+      <ul style="padding-left: 20px; margin-bottom: 14px;">
+        <li>O SO mantém vários <strong>jobs</strong> (processos) na memória simultaneamente</li>
+        <li>Jobs que não cabem na RAM ficam no <strong>pool de jobs</strong> (no disco, aguardando)</li>
+        <li>Quando um job precisa esperar (ex: operação de I/O), a CPU vai executar outro job</li>
+        <li>Resultado: <strong>a CPU nunca fica ociosa</strong> enquanto houver jobs para executar</li>
+      </ul>
+
+      <div class="box box-conceito">
+        <div class="box-label">🧠 Conceito-Chave</div>
+        <p><strong>Pool de Jobs:</strong> conjunto de processos residentes em disco aguardando alocação de memória principal. É a "fila de espera" antes de entrar na RAM.</p>
+      </div>
+
+      <div class="box box-pegadinha">
+        <div class="box-label">⚠️ Pegadinha de Prova</div>
+        <p><strong>Multiprogramação ≠ multiprocessamento.</strong> Multiprogramação é sobre ter vários jobs em memória e alternar a CPU entre eles (pode ser 1 só núcleo). Multiprocessamento usa múltiplos processadores ao mesmo tempo. Não confunda!</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Definindo o SO: Kernel e Middleware</div>
+
+      <p>A definição mais aceita: o SO é o <strong>único programa que fica em execução o tempo todo</strong> — o <strong>kernel</strong>. Existem 3 categorias de software:</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>🫀 Kernel (Núcleo)</h4>
+          <p>Fica em execução <strong>sempre</strong>. É o coração do SO. Ex: o kernel Linux, o NT Kernel do Windows.</p>
+        </div>
+        <div class="card">
+          <h4>🔧 Programas do Sistema</h4>
+          <p>Associados ao SO, mas <strong>não fazem parte do kernel</strong>. Ex: gerenciador de arquivos, painel de controle.</p>
+        </div>
+        <div class="card">
+          <h4>📱 Middleware (SO Móvel)</h4>
+          <p>Camada extra nos SOs móveis. Fornece serviços adicionais para desenvolvedores. iOS e Android possuem kernel + middleware (suporte a banco de dados, multimídia, gráficos).</p>
+        </div>
+        <div class="card">
+          <h4>💼 Programas Aplicativos</h4>
+          <p><strong>Não fazem parte do SO.</strong> Ex: Chrome, WhatsApp, Word, VSCode. São usados pelo usuário sobre o SO.</p>
+        </div>
+      </div>
+
+      <div class="box box-dica">
+        <div class="box-label">📜 Curiosidade Histórica (cai em prova!)</div>
+        <p>Em 1998, o Departamento de Justiça dos EUA processou a <strong>Microsoft</strong> por incluir o Internet Explorer no Windows — alegando que isso impedia a concorrência (como o Netscape Navigator). A Microsoft foi considerada culpada de usar seu monopólio para limitar a competição.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== EXEMPLOS ====== -->
+  <div id="exemplos" class="tab-content">
+
+    <div class="section">
+      <div class="section-title">📱 Exemplos do Cotidiano</div>
+
+      <div class="box box-analogia">
+        <div class="box-label">🎭 Analogia Mestre</div>
+        <p>O SO é como o <strong>sistema nervoso central</strong> do seu corpo. Você não pensa conscientemente em respirar, bater o coração ou digerir — seu sistema nervoso cuida de tudo. Assim, você não pensa em "como salvar um arquivo no disco" — o SO faz isso. Você só usa.</p>
+      </div>
+
+      <p><strong>Onde você encontra Sistemas Operacionais no dia a dia:</strong></p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>📱 Seu Celular</h4>
+          <p>Android (Google) ou iOS (Apple) — SOs móveis com <strong>kernel + middleware</strong>. Gerenciam bateria, câmera, conexão de rede e os apps que você abre.</p>
+        </div>
+        <div class="card">
+          <h4>💻 Seu Notebook/PC</h4>
+          <p>Windows, macOS ou Linux — SOs para PC. Focados em facilidade de uso para <strong>um único usuário</strong>. Suportam de jogos a planilhas.</p>
+        </div>
+        <div class="card">
+          <h4>🎮 Video Game</h4>
+          <p>PlayStation usa FreeBSD, Xbox usa Windows CE. São SOs otimizados para uma única função: processar gráficos e jogos com eficiência máxima.</p>
+        </div>
+        <div class="card">
+          <h4>🚗 Carro Moderno</h4>
+          <p>Sistemas embarcados (ex: controle do motor, ABS, multimídia). SOs invisíveis ao usuário, projetados para <strong>operar sem intervenção humana</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>🏦 Banco / Empresa</h4>
+          <p>Servidores com Linux. Múltiplos usuários acessando ao mesmo tempo. SO focado em <strong>maximizar uso dos recursos</strong> e garantir que ninguém ocupe mais que sua cota.</p>
+        </div>
+        <div class="card">
+          <h4>📺 Smart TV</h4>
+          <p>Tizen (Samsung), webOS (LG), Android TV. SOs especializados para interface com controle remoto e streaming de mídia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔄 Multiprogramação na Prática</div>
+
+      <p>Cenário real: você está no trabalho com <strong>Excel + Teams + navegador + antivírus</strong> abertos ao mesmo tempo.</p>
+
+      <div class="box box-conceito">
+        <div class="box-label">🧠 O que o SO faz nos bastidores</div>
+        <ul>
+          <li>O Teams recebe uma mensagem — o SO dá a CPU para processar a notificação</li>
+          <li>O antivírus pede pra escanear — o SO coloca na fila (aguarda vez)</li>
+          <li>Você clica no Excel — o SO prioriza a CPU para o Excel (já que você está interagindo)</li>
+          <li>O navegador carrega uma página em background — o SO divide os ciclos de CPU</li>
+          <li>Tudo isso em milissegundos, de forma transparente pra você</li>
+        </ul>
+      </div>
+
+      <p>Sistemas de arquivos — exemplos reais:</p>
+
+      <table>
+        <tr>
+          <th>Sistema de Arquivos</th>
+          <th>Usado em</th>
+          <th>Característica</th>
+        </tr>
+        <tr>
+          <td><code>NTFS</code></td>
+          <td>Windows (HD/SSD)</td>
+          <td>Suporta arquivos grandes, permissões de segurança</td>
+        </tr>
+        <tr>
+          <td><code>FAT32</code></td>
+          <td>Pen drives, cartões SD</td>
+          <td>Compatível com quase tudo, limite de 4GB por arquivo</td>
+        </tr>
+        <tr>
+          <td><code>EXT3/EXT4</code></td>
+          <td>Linux</td>
+          <td>Robusto, com journaling (registro de mudanças)</td>
+        </tr>
+        <tr>
+          <td><code>ReiserFS</code></td>
+          <td>Linux (antigo)</td>
+          <td>Eficiente com arquivos pequenos</td>
+        </tr>
+        <tr>
+          <td><code>APFS</code></td>
+          <td>macOS / iOS</td>
+          <td>Otimizado para SSDs, criptografia nativa</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏢 Visão do Sistema em Ação</div>
+
+      <p>Imagine 10 funcionários (programas) pedindo ao RH (SO) recursos da empresa (hardware):</p>
+
+      <div class="box box-analogia">
+        <div class="box-label">🎭 Analogia do RH</div>
+        <ul>
+          <li>Funcionário A quer a impressora → RH coloca na fila</li>
+          <li>Funcionário B quer mais RAM → RH aloca o que sobra</li>
+          <li>Funcionários C e D querem a CPU ao mesmo tempo → RH divide o tempo (fatia de tempo = time slice)</li>
+          <li>Funcionário E trava → RH mata o processo, libera os recursos</li>
+        </ul>
+        <p style="margin-top:10px">O RH (SO) nunca deixa um funcionário monopolizar tudo. Justo e eficiente.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== RESUMO ====== -->
+  <div id="resumo" class="tab-content">
+
+    <div class="section">
+      <div class="section-title">⚡ Resumo Express — O que Cai na Prova</div>
+
+      <div class="box box-resumo">
+        <div class="box-label">🎯 Definição Definitiva</div>
+        <p><strong>SO = software que faz interface hardware ↔ usuário, gerenciando tarefas, memória e recursos.</strong> O núcleo permanente chama-se <strong>kernel</strong>.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>🔑 Funções do SO (3 principais)</h4>
+          <p>1. Gerenciamento de <strong>Tarefas</strong><br>
+          2. Gerenciamento de <strong>Memória</strong><br>
+          3. Gerenciamento de <strong>Recursos</strong></p>
+        </div>
+        <div class="card">
+          <h4>📐 Duas Visões</h4>
+          <p><strong>Top-down:</strong> abstração do hardware para o usuário<br>
+          <strong>Bottom-up:</strong> gerenciador de recursos do sistema</p>
+        </div>
+        <div class="card">
+          <h4>🧩 Tipos de Programa</h4>
+          <p><strong>Kernel:</strong> sempre em execução<br>
+          <strong>Programas do sistema:</strong> ligados ao SO<br>
+          <strong>Aplicativos:</strong> usados pelo usuário</p>
+        </div>
+        <div class="card">
+          <h4>📱 SO Móvel (iOS/Android)</h4>
+          <p>Kernel + <strong>middleware</strong><br>
+          Middleware = estruturas extras para desenvolvedores (banco, multimídia, gráficos)</p>
+        </div>
+      </div>
+
+      <div class="box box-conceito">
+        <div class="box-label">🧠 Multiprogramação — Pontos-Chave</div>
+        <ul>
+          <li>Vários jobs na memória ao mesmo tempo</li>
+          <li>Jobs que não cabem ficam no <strong>pool de jobs</strong> (disco)</li>
+          <li>Quando job espera I/O, CPU vai para outro job</li>
+          <li>CPU <strong>nunca fica ociosa</strong> (se houver jobs)</li>
+          <li>≠ Multiprocessamento (que usa vários processadores)</li>
+        </ul>
+      </div>
+
+      <p><strong>Diferença por contexto de uso:</strong></p>
+
+      <table>
+        <tr>
+          <th>Contexto</th>
+          <th>Prioridade do SO</th>
+        </tr>
+        <tr>
+          <td>PC doméstico (1 usuário)</td>
+          <td>Facilidade de uso</td>
+        </tr>
+        <tr>
+          <td>Mainframe (vários usuários)</td>
+          <td>Maximizar utilização dos recursos</td>
+        </tr>
+        <tr>
+          <td>Rede corporativa</td>
+          <td>Equilíbrio usabilidade + recursos</td>
+        </tr>
+        <tr>
+          <td>Embarcado (carro, geladeira)</td>
+          <td>Operar sem intervenção do usuário</td>
+        </tr>
+      </table>
+
+      <div class="box box-pegadinha">
+        <div class="box-label">⚠️ Pegadinhas Clássicas</div>
+        <ul>
+          <li>❌ "O Chrome faz parte do SO" → <strong>Errado</strong>. Chrome é aplicativo.</li>
+          <li>❌ "Multiprogramação = multiprocessamento" → <strong>Errado</strong>. São conceitos distintos.</li>
+          <li>❌ "O kernel é o mesmo que o SO completo" → <strong>Errado</strong>. Kernel é o núcleo; o SO inclui mais.</li>
+          <li>❌ "FAT32 suporta arquivos maiores que 4GB" → <strong>Errado</strong>. Limite é 4GB por arquivo.</li>
+          <li>✅ "O SO de PC é otimizado para 1 usuário" → <strong>Correto</strong>.</li>
+          <li>✅ "Middleware está presente nos SOs móveis (iOS e Android)" → <strong>Correto</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="box box-dica">
+        <div class="box-label">💡 Estratégia de Prova</div>
+        <ul>
+          <li>Questões sobre <strong>definição de SO</strong>: foque em "interface hardware-usuário" e "gerenciamento"</li>
+          <li>Questões sobre <strong>kernel</strong>: "único programa em execução o tempo todo"</li>
+          <li>Questões sobre <strong>multiprogramação</strong>: "CPU não fica ociosa", "pool de jobs"</li>
+          <li>Questões sobre <strong>visão top-down x bottom-up</strong>: top = abstração | bottom = gerenciamento</li>
+          <li>Sempre que ver "middleware" em SO → pense em <strong>iOS e Android</strong></li>
+        </ul>
+      </div>
+
+      <p><strong>Palavras-chave para fixar:</strong></p>
+      <div class="tag-row">
+        <span class="tag">Kernel</span>
+        <span class="tag">Abstração</span>
+        <span class="tag">Gerenciamento</span>
+        <span class="tag">Multiprogramação</span>
+        <span class="tag">Pool de Jobs</span>
+        <span class="tag">Middleware</span>
+        <span class="tag">Top-Down</span>
+        <span class="tag">Bottom-Up</span>
+        <span class="tag">NTFS</span>
+        <span class="tag">FAT32</span>
+        <span class="tag">EXT3</span>
+        <span class="tag">TCP/IP</span>
+        <span class="tag">I/O</span>
+        <span class="tag">Alocador de Recursos</span>
+        <span class="tag">Programa de Controle</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== QUIZ ====== -->
+  <div id="quiz" class="tab-content">
+
+    <div class="section">
+      <div class="section-title">🎯 Quiz de Fixação — Estilo Prova</div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Clique na alternativa que você acha correta. Feedback imediato com explicação do raciocínio.</p>
+
+      <div id="quiz-container">
+
+        <div class="quiz-question" data-q="0">
+          <p class="q-text">1. Um Sistema Operacional, do ponto de vista da visão <em>top-down</em>, é melhor descrito como:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(0, 0, 1)">a) Um gerenciador de recursos que controla o uso de CPU, memória e I/O</button>
+            <button class="quiz-opt" onclick="answer(0, 1, 1)">b) Uma camada de abstração entre o hardware e os programas aplicativos</button>
+            <button class="quiz-opt" onclick="answer(0, 2, 1)">c) O único programa que permanece em execução durante todo o tempo</button>
+            <button class="quiz-opt" onclick="answer(0, 3, 1)">d) Um conjunto de drivers de dispositivo instalados pelo fabricante</button>
+          </div>
+          <div class="quiz-feedback" id="fb-0"></div>
+        </div>
+
+        <div class="quiz-question" data-q="1">
+          <p class="q-text">2. O componente do SO que permanece em execução o tempo todo e é o núcleo do sistema é chamado de:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(1, 0, 2)">a) Middleware</button>
+            <button class="quiz-opt" onclick="answer(1, 1, 2)">b) Shell</button>
+            <button class="quiz-opt" onclick="answer(1, 2, 2)">c) Kernel</button>
+            <button class="quiz-opt" onclick="answer(1, 3, 2)">d) Driver</button>
+          </div>
+          <div class="quiz-feedback" id="fb-1"></div>
+        </div>
+
+        <div class="quiz-question" data-q="2">
+          <p class="q-text">3. Em um SO de computador pessoal (PC doméstico com 1 usuário), o principal objetivo é:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(2, 0, 0)">a) Facilidade de uso</button>
+            <button class="quiz-opt" onclick="answer(2, 1, 0)">b) Maximizar a utilização dos recursos de hardware</button>
+            <button class="quiz-opt" onclick="answer(2, 2, 0)">c) Suportar múltiplos usuários simultaneamente</button>
+            <button class="quiz-opt" onclick="answer(2, 3, 0)">d) Operar sem intervenção do usuário</button>
+          </div>
+          <div class="quiz-feedback" id="fb-2"></div>
+        </div>
+
+        <div class="quiz-question" data-q="3">
+          <p class="q-text">4. A multiprogramação em SOs tem como principal objetivo:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(3, 0, 1)">a) Permitir que vários usuários acessem o computador ao mesmo tempo pela rede</button>
+            <button class="quiz-opt" onclick="answer(3, 1, 1)">b) Manter a CPU sempre ocupada alternando entre vários jobs enquanto algum aguarda I/O</button>
+            <button class="quiz-opt" onclick="answer(3, 2, 1)">c) Usar múltiplos processadores físicos simultaneamente</button>
+            <button class="quiz-opt" onclick="answer(3, 3, 1)">d) Aumentar a velocidade do clock da CPU dinamicamente</button>
+          </div>
+          <div class="quiz-feedback" id="fb-3"></div>
+        </div>
+
+        <div class="quiz-question" data-q="4">
+          <p class="q-text">5. O sistema de arquivos <strong>NTFS</strong> é usado principalmente em qual sistema operacional?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(4, 0, 0)">a) Windows</button>
+            <button class="quiz-opt" onclick="answer(4, 1, 0)">b) Linux</button>
+            <button class="quiz-opt" onclick="answer(4, 2, 0)">c) Android</button>
+            <button class="quiz-opt" onclick="answer(4, 3, 0)">d) macOS</button>
+          </div>
+          <div class="quiz-feedback" id="fb-4"></div>
+        </div>
+
+        <div class="quiz-question" data-q="5">
+          <p class="q-text">6. Nos sistemas operacionais móveis modernos (como iOS e Android), além do kernel básico, existe uma camada chamada:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(5, 0, 1)">a) Hypervisor</button>
+            <button class="quiz-opt" onclick="answer(5, 1, 1)">b) Middleware</button>
+            <button class="quiz-opt" onclick="answer(5, 2, 1)">c) BIOS</button>
+            <button class="quiz-opt" onclick="answer(5, 3, 1)">d) Bootloader</button>
+          </div>
+          <div class="quiz-feedback" id="fb-5"></div>
+        </div>
+
+        <div class="quiz-question" data-q="6">
+          <p class="q-text">7. (Discursiva) Explique com suas palavras a diferença entre <strong>multiprogramação</strong> e <strong>multiprocessamento</strong>. Por que é importante não confundir os dois termos?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(6, 0, 0)">a) São termos sinônimos — ambos significam rodar vários programas ao mesmo tempo</button>
+            <button class="quiz-opt" onclick="answer(6, 1, 0)">b) Multiprogramação = vários jobs alternando em 1 CPU; Multiprocessamento = múltiplos processadores físicos trabalhando simultaneamente</button>
+            <button class="quiz-opt" onclick="answer(6, 2, 0)">c) Multiprogramação = múltiplos processadores; Multiprocessamento = alternância de jobs em 1 CPU</button>
+            <button class="quiz-opt" onclick="answer(6, 3, 0)">d) Multiprocessamento é a versão mais antiga de multiprogramação</button>
+          </div>
+          <div class="quiz-feedback" id="fb-6"></div>
+        </div>
+
+        <div class="quiz-question" data-q="7">
+          <p class="q-text">8. Em relação ao "pool de jobs" na multiprogramação, é correto afirmar que:</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answer(7, 0, 2)">a) É a área da memória RAM reservada para o kernel</button>
+            <button class="quiz-opt" onclick="answer(7, 1, 2)">b) Contém apenas os processos que estão atualmente em execução na CPU</button>
+            <button class="quiz-opt" onclick="answer(7, 2, 2)">c) É composto por processos residentes em disco aguardando alocação de memória principal</button>
+            <button class="quiz-opt" onclick="answer(7, 3, 2)">d) Representa os arquivos temporários criados durante a execução dos programas</button>
+          </div>
+          <div class="quiz-feedback" id="fb-7"></div>
+        </div>
+
+      </div>
+
+      <div class="quiz-score" id="quiz-score">
+        <h3 id="score-text">🎉 Resultado</h3>
+        <p id="score-msg"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const answers = {
+    0: { correct: 1, feedback: { ok: '✅ Correto! Top-down = perspectiva do usuário/desenvolvedor. O SO abstrai o hardware, evitando que você precise programar cada detalhe da placa de som para tocar uma música.', err: '❌ Essa é a visão bottom-up (gerenciamento de recursos). Top-down é sobre abstração — o SO esconde a complexidade do hardware dos programas aplicativos.' }},
+    1: { correct: 2, feedback: { ok: '✅ Perfeito! Kernel = coração do SO, o único que roda o tempo todo. Shell, middleware e drivers são camadas diferentes.', err: '❌ Kernel é a resposta. Middleware é uma camada extra (comum em SOs móveis). Shell é a interface de linha de comando. Driver é software de dispositivo.' }},
+    2: { correct: 0, feedback: { ok: '✅ Exato! PC doméstico com 1 usuário → facilidade de uso é prioridade. Não há preocupação com compartilhar recursos entre vários usuários.', err: '❌ Maximizar recursos é objetivo de mainframes (vários usuários). O PC doméstico foca em facilidade de uso para 1 pessoa.' }},
+    3: { correct: 1, feedback: { ok: '✅ Correto! Multiprogramação = a CPU nunca fica ociosa. Quando um job espera I/O, o SO passa a CPU para outro job. Eficiência máxima!', err: '❌ Cuidado! Multiprogramação não é sobre múltiplos usuários (isso é multiusuário) nem múltiplos processadores (isso é multiprocessamento). É sobre alternar jobs na CPU para evitar ociosidade.' }},
+    4: { correct: 0, feedback: { ok: '✅ Certo! NTFS (New Technology File System) é o sistema de arquivos padrão do Windows desde o Windows NT. Linux usa EXT3/EXT4. macOS usa APFS.', err: '❌ NTFS é do Windows. Linux usa principalmente EXT3/EXT4. Android (que usa kernel Linux) usa EXT4 ou F2FS. macOS usa APFS.' }},
+    5: { correct: 1, feedback: { ok: '✅ Perfeito! Middleware nos SOs móveis fornece serviços adicionais para desenvolvedores: suporte a bancos de dados, ambientes multimídia e gráficos. iOS e Android têm kernel + middleware.', err: '❌ Middleware é a resposta. Hypervisor é para virtualização. BIOS é firmware da placa-mãe. Bootloader é o que carrega o SO na inicialização.' }},
+    6: { correct: 1, feedback: { ok: '✅ Perfeito! Multiprogramação: 1 CPU alterna entre vários jobs (ilusão de paralelismo). Multiprocessamento: vários CPUs reais trabalhando ao mesmo tempo. Confundir os dois é erro clássico de prova!', err: '❌ Não são sinônimos! Multiprogramação usa 1 CPU alternando entre jobs. Multiprocessamento usa múltiplos processadores físicos. A diferença é fundamental.' }},
+    7: { correct: 2, feedback: { ok: '✅ Correto! Pool de jobs = processos no disco aguardando vez de entrar na memória RAM. A memória principal é limitada, então não todos os jobs cabem ao mesmo tempo — os demais ficam na "fila" no disco.', err: '❌ Pool de jobs é no DISCO, não na RAM. É a fila de processos esperando para serem carregados na memória principal quando houver espaço disponível.' }},
+  };
+
+  let answered = {};
+  let correct = 0;
+  const total = 8;
+
+  function answer(q, opt, correctOpt) {
+    if (answered[q] !== undefined) return;
+    answered[q] = opt;
+
+    const opts = document.querySelectorAll(`[data-q="${q}"] .quiz-opt`);
+    const fb = document.getElementById(`fb-${q}`);
+    const isCorrect = opt === answers[q].correct;
+
+    opts.forEach((o, i) => {
+      o.classList.add('disabled');
+      if (i === answers[q].correct) o.classList.add('correct');
+      else if (i === opt && !isCorrect) o.classList.add('wrong');
+    });
+
+    fb.textContent = isCorrect ? answers[q].feedback.ok : answers[q].feedback.err;
+    fb.className = 'quiz-feedback show ' + (isCorrect ? 'ok' : 'err');
+
+    if (isCorrect) correct++;
+
+    if (Object.keys(answered).length === total) {
+      const scoreEl = document.getElementById('quiz-score');
+      const pct = Math.round((correct / total) * 100);
+      scoreEl.classList.add('show');
+      document.getElementById('score-text').textContent = `Resultado: ${correct}/${total} (${pct}%)`;
+      let msg = '';
+      if (pct >= 90) msg = '🏆 Excelente! Você dominou o conteúdo. Tá pronto pra prova!';
+      else if (pct >= 70) msg = '👍 Bom! Revise as questões erradas e você tá no caminho certo.';
+      else if (pct >= 50) msg = '📚 Razoável. Vale reler a aba Teoria e Resumo antes da prova.';
+      else msg = '💪 Não desanima! Volte para Teoria e Resumo — o conteúdo é totalmente assimilável.';
+      document.getElementById('score-msg').textContent = msg;
+      scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+
+</body>
+</html>
